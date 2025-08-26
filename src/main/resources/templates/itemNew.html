@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	   xmlns="http://www.w3.org/1999/html">
+
+<th:bock th:replace="~{/include/header}"></th:bock>
+
+<!-- 스타일 추가 -->
+<style>
+  /* 1. 라벨 글자 크기 크게, bold 처리 */
+  .form-label {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: block;
+  }
+  
+  /* 2. 필수 표시를 * 로 변경하고 red 색상 적용 */
+  .required::after {
+    content: " *";
+    color: #e31837;
+    font-weight: bold;
+  }
+  
+  /* 3. 입력 필드 스타일링 */
+  .form-control, input[type="text"], input[type="number"], select, textarea {
+    border: 1px solid #000;
+    border-radius: 4px;
+    padding: 10px;
+    width: 100%;
+    background-color: #fff;
+    transition: border-color 0.3s;
+  }
+  
+  .form-control:focus, input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+    border-color: #e31837;
+    box-shadow: 0 0 0 0.2rem rgba(227, 24, 55, 0.25);
+    outline: none;
+  }
+  
+  /* 4. select 요소 스타일링 */
+  .form-select {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #000;
+    border-radius: 4px;
+    background-color: #fff;
+  }
+  
+  /* 5 & 6. 옵션 입력 영역 스타일링 */
+  .option-container {
+    margin-bottom: 20px;
+  }
+  
+  .option-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+  
+  .option-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .option-label {
+    min-width: 80px;
+    font-weight: 600;
+  }
+  
+  .option-btn {
+    background-color: #000;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  .option-btn:hover {
+    background-color: #e31837;
+  }
+  
+  /* 7. 이미지 업로드 영역 */
+  .image-upload-container {
+    margin-bottom: 20px;
+  }
+  
+  .image-upload-box {
+    border: 2px dashed #000;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  .image-upload-box:hover {
+    border-color: #e31837;
+  }
+  
+  .image-actions {
+    display: flex;
+    gap: 10px;
+  }
+  
+  /* 8. 등록/수정 버튼 */
+  .submit-btn {
+    background-color: #000;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 15px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100%;
+  }
+  
+  .submit-btn:hover {
+    background-color: #e31837;
+  }
+  
+  /* 옵션 결과 영역 */
+  .item_result {
+    margin-top: 15px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+  }
+  
+  .option-item {
+    background-color: #f8f9fa;
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+    border-left: 3px solid #e31837;
+  }
+  
+  /* 할인율 슬라이더 */
+  .discount-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  
+  .discount-slider {
+    flex-grow: 1;
+  }
+  
+  .discount-value {
+    min-width: 60px;
+    text-align: center;
+    font-weight: bold;
+  }
+  
+  /* 섹션 구분선 */
+  .section-divider {
+    margin: 30px 0;
+    border-top: 1px solid #ddd;
+  }
+  
+  /* 섹션 제목 */
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #000;
+  }
+</style>
+
+<!-- Cart 부분 생략 -->
+
+<!-- Shoping Cart -->
+
+<form class="needs-validation was-validated" enctype="multipart/form-data" method="post" th:object="${itemDto}" style="margin: 130px auto 40px; width: 80%; max-width: 900px;">
+  <h2 class="section-title">상품 등록</h2>
+  <input type="hidden" th:field="*{id}">
+  
+  <div class="row g-3">
+    <!-- 상품명 -->
+    <div class="col-12 mb-3">
+      <label th:for="itemNm" class="form-label required">상품명</label>
+      <input type="text" th:field="*{itemNm}" class="form-control">
+      <p th:if="${#fields.hasErrors('price')}" th:errors="*{itemNm}" class="fieldError">IncorrectData</p>
+    </div>
+
+    <!-- 가격 -->
+    <div class="col-12 mb-3">
+      <label th:for="price" class="form-label required">가격</label>
+      <input type="number" th:field="*{price}" class="form-control">
+      <p th:if="${#fields.hasErrors('price')}" th:errors="*{price}" class="fieldError">IncorrectData</p>
+    </div>
+
+    <!-- 상품상세 설명 -->
+    <div class="col-12 mb-4">
+      <label th:for="itemDtl" class="form-label required">상품상세 설명</label>
+      <textarea class="form-control" rows="5" th:field="*{itemDtl}"></textarea>
+      <p th:if="${#fields.hasErrors('itemDtl')}" th:errors="*{itemDtl}" class="fieldError">IncorrectData</p>
+    </div>
+
+    <!-- 카테고리 및 할인율 -->
+    <div class="col-md-4 mb-3">
+      <label th:for="largeItemType" class="form-label">카테고리(하위)</label>
+      <select class="form-select" th:field="*{largeItemType}">
+        <option value="">선택하세요...</option>
+        <option value="O">OUTER</option>
+        <option value="T">TOP</option>
+        <option value="P">PANTS</option>
+        <option value="D">DRESS</option>
+        <option value="A">ACT</option>
+      </select>
+      <p th:if="${#fields.hasErrors('largeItemType')}" th:errors="*{largeItemType}" class="fieldError">IncorrectData</p>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <label th:for="sex" class="form-label">카테고리(상위)</label>
+      <select class="form-select" th:field="*{sex}">
+        <option value="">선택하세요...</option>
+        <option value="W">여성</option>
+        <option value="M">남성</option>
+        <option value="K">아동</option>
+      </select>
+      <p th:if="${#fields.hasErrors('sex')}" th:errors="*{sex}" class="fieldError">IncorrectData</p>
+    </div>
+    
+    <!-- 할인율 슬라이더로 변경 -->
+    <div class="col-md-4 mb-3">
+      <label th:for="discount" class="form-label">할인율</label>
+      <div class="discount-container">
+        <input type="range" min="0" max="90" step="5" th:field="*{discount}" class="form-control discount-slider" id="discountSlider">
+        <div class="discount-value" id="discountValue">0%</div>
+      </div>
+    </div>
+
+    <!-- 판매 상태 -->
+    <div class="col-md-4 mb-3">
+      <label th:for="sellStatus" class="form-label">판매 상태</label>
+      <select class="form-select" th:field="*{sellStatus}">
+        <option value="">선택하세요...</option>
+        <option value="SELL">판매중</option>
+        <option value="SOLD_OUT">품절</option>
+      </select>
+      <p th:if="${#fields.hasErrors('sellStatus')}" th:errors="*{sellStatus}" class="fieldError">IncorrectData</p>
+    </div>
+  </div>
+  
+  <!-- 옵션 섹션 -->
+  <div class="section-divider"></div>
+  <h3 class="section-title">상품 옵션</h3>
+  
+  <div class="option-container">
+    <label class="form-label required">옵션 정보</label>
+    <div class="option-inputs">
+      <div class="option-row">
+        <span class="option-label">색상:</span>
+        <input type="color" th:id="color_c" class="form-control" style="width: 60px;">
+        <input type="text" th:id="color_txt" class="form-control" placeholder="색상명 입력">
+      </div>
+      <div class="option-row">
+        <span class="option-label">사이즈:</span>
+        <select th:name="size" class="form-select">
+          <option value="XS(085)">XS(085)</option>
+          <option value="S(090)">S(090)</option>
+          <option value="M(095)">M(095)</option>
+          <option value="L(100)">L(100)</option>
+          <option value="XL(105)">XL(105)</option>
+          <option value="XXL(110)">XXL(110)</option>
+          <option value="XXXL(115)">XXXL(115)</option>
+        </select>
+      </div>
+      <div class="option-row">
+        <span class="option-label">수량:</span>
+        <input type="number" th:id="atr_stock" class="form-control" placeholder="재고 수량 입력" min="1">
+      </div>
+    </div>
+    <button type="button" th:id="opt" class="option-btn">옵션 추가</button>
+    
+    <!-- 옵션 결과 표시 영역 -->
+    <div class="item_result">
+      <!-- 여기에 옵션이 동적으로 추가됨 -->
+    </div>
+  </div>
+  
+  <!-- 이미지 업로드 섹션 -->
+  <div class="section-divider"></div>
+  <h3 class="section-title">상품 이미지</h3>
+  
+  <div class="image-upload-container">
+    <!-- 이미지 업로드 영역 -->
+    <div class="image-upload-box" id="imageUploadBox">
+      <i class="zmdi zmdi-cloud-upload" style="font-size: 48px; color: #000;"></i>
+      <p>이미지를 업로드하려면 클릭하거나 파일을 끌어다 놓으세요</p>
+      <p style="font-size: 0.9rem; color: #666;">지원 형식: JPG, JPEG, PNG, GIF, BMP</p>
+    </div>
+    
+    <!-- 숨겨진 파일 입력 필드 -->
+    <input type="file" id="mainImageInput" style="display: none;" class="custom-file-input" name="itemImgFile">
+    
+    <!-- 이미지 액션 버튼 -->
+    <div class="image-actions">
+      <button type="button" id="uploadBtn" class="option-btn">이미지 등록</button>
+      <button type="button" id="addMoreBtn" class="option-btn" style="background-color: #666;">추가 이미지</button>
+    </div>
+    
+    <!-- 추가 이미지 영역 (처음에는 숨김) -->
+    <div id="additionalImagesContainer" style="margin-top: 15px; display: none;">
+      <!-- 추가 이미지가 여기에 동적으로 추가됨 -->
+    </div>
+    
+    <!-- 기존 이미지 입력 필드 (숨김) -->
+    <div style="display: none;">
+      <div th:if="${#lists.isEmpty(itemDto.itemImgDtoList)}">
+        <div class="form-group" th:each="num: ${#numbers.sequence(1,5)}">
+          <div class="custom-file img-div">
+            <input type="file" class="custom-file-input" th:name="itemImgFile">
+            <label class="custom-file-label" th:text="상품이미지 + ${num}"></label>
+          </div>
+        </div>
+      </div>
+
+      <div th:if="${not #lists.isEmpty(itemDto.itemImgDtoList)}">
+        <div class="form-group" th:each="imgDto, status: ${itemDto.itemImgDtoList}">
+          <div th:if="${imgDto != null}">
+            <div class="custom-file img-div">
+              <input type="file" class="custom-file-input" th:name="itemImgFile">
+              <input type="hidden" th:name="imgId" th:value="${imgDto.id}">
+              <label class="custom-file-label" th:text="${not #strings.isEmpty(imgDto.itemOriginNm)} ? ${imgDto.itemOriginNm} : '상품이미지' + ${status.index+1}"></label>
+            </div>
+          </div>
+          <div th:unless="${imgDto != null}">
+            <div class="custom-file img-div">
+              <input type="file" class="custom-file-input" th:name="itemImgFile">
+              <label class="custom-file-label" th:text="상품이미지"></label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+  
+  <!-- 등록/수정 버튼 -->
+  <div th:if="${#strings.isEmpty(itemDto.id)}">
+    <button class="submit-btn" type="submit" th:formaction="@{/admin/item/new}">상품 등록</button>
+  </div>
+  <div th:unless="${#strings.isEmpty(itemDto.id)}">
+    <button th:formaction="@{/admin/item/upd}" class="submit-btn" type="submit">상품 수정</button>
+  </div>
+</form>
+
+<input type="hidden" th:name="errorMessage" th:value="${errorMessage}">
+
+<!-- Footer -->
+<th:bock th:replace="~{/include/footer}"></th:bock>
+
+<!-- Back to top -->
+<div class="btn-back-to-top" id="myBtn">
+  <span class="symbol-btn-back-to-top">
+    <i class="zmdi zmdi-chevron-up"></i>
+  </span>
+</div>
+
+<!-- 기존 스크립트 포함 -->
+<script src="../../vendor/jquery/jquery-3.2.1.min.js"></script>
+<script src="../../vendor/animsition/js/animsition.min.js"></script>
+<script src="../../vendor/bootstrap/js/popper.js"></script>
+<script src="../../vendor/bootstrap/js/bootstrap.min.js"></script>
+<script src="../../vendor/select2/select2.min.js"></script>
+<script src="../../vendor/MagnificPopup/jquery.magnific-popup.min.js"></script>
+<script src="../../vendor/perfect-scrollbar/perfect-scrollbar.min.js"></script>
+<script src="../../js/main.js"></script>
+
+<!-- 새로운 스크립트 추가 -->
+<script>
+  var color_c;
+  var color_txt;
+  var imageCount = 1;
+  var maxImages = 5;
+  var mainImageSelected = false; //메인 이미지 선택 여부
+
+  $(document).ready(function() {
+    var errorMessage = $("input[name=errorMessage]").val();
+    if(errorMessage.length != 0) {
+      alert(errorMessage);
+    }
+    
+    // 기존 함수 호출
+    bindDomEvent();
+    addOption();
+    
+    // 할인율 슬라이더 설정
+    setupDiscountSlider();
+    
+    // 이미지 업로드 설정
+    setupImageUpload();
+
+	//색상 연동
+	setupColorSync();
+  });
+
+  // 할인율 슬라이더 설정
+  function setupDiscountSlider() {
+    const slider = document.getElementById('discountSlider');
+    const value = document.getElementById('discountValue');
+    
+    // 초기값 설정
+    value.textContent = slider.value + '%';
+    
+    // 슬라이더 값 변경 시 업데이트
+    slider.oninput = function() {
+      value.textContent = this.value + '%';
+    };
+  }
+  
+  // 이미지 업로드 설정
+  function setupImageUpload() {
+    // 이미지 업로드 박스 클릭 시 파일 선택 창 열기
+    $('#imageUploadBox').click(function() {
+      $('#mainImageInput').click();
+    });
+    
+    // 파일 선택 시 이미지 업로드 박스 업데이트
+    $('#mainImageInput').change(function() {
+      const fileName = $(this).val().split("\\").pop();
+      if (fileName) {
+        $('#imageUploadBox')
+		.html(`<p>${fileName}</p><p style="font-size: 0.9rem; color: #666;">이미지가 선택되었습니다</p>`);
+  		mainImageSelected = true; 		
+	}
+    });
+    
+    // 이미지 등록 버튼 클릭
+    $('#uploadBtn').click(function() {
+      $('#mainImageInput').click();
+    });
+    
+    // 추가 이미지 버튼 클릭
+    $('#addMoreBtn').click(function() {
+		if(!mainImageSelected) {
+			Swal.file({
+				title:"알림",
+				Text:"이미지를 먼저 추가해주세요",
+				icon:"warning",
+				confirmButtonText:"확인"
+			});
+			return;
+		}
+      if (imageCount < maxImages) {
+        imageCount++;
+        
+        // 추가 이미지 컨테이너 표시
+        $('#additionalImagesContainer').show();
+        
+         // 새 이미지 입력 필드 추가
+      const newImageInput = `
+        <div class="additional-image-item" style="margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
+          <input type="file" class="custom-file-input" name="itemImgFile" id="additionalImage${imageCount}" style="flex-grow: 1;">
+          <label for="additionalImage${imageCount}" class="additional-image-label" style="margin-bottom: 0;">이미지 ${imageCount}</label>
+        </div>
+      `;
+        
+        $('#additionalImagesContainer').append(newImageInput);
+        
+        // 새 입력 필드에 이벤트 바인딩
+        bindDomEvent();
+      } else {
+        Swal.fire({
+        title: "알림",
+        text: "최대 " + maxImages + "개의 이미지만 등록할 수 있습니다.",
+        icon: "warning",
+        confirmButtonText: "확인"
+      });
+      }
+    });
+  }
+
+  function bindDomEvent() {
+    $(".custom-file-input").on("change", function() {
+      var fileName = $(this).val().split("\\").pop();  //이미지 파일명
+      var fileExt = fileName.substring(fileName.lastIndexOf(".")+1); // 확장자 추출
+      fileExt = fileExt.toLowerCase(); //소문자 변환
+      
+      if(fileExt != "jpg" && fileExt != "jpeg" && fileExt != "gif" && fileExt != "png" && fileExt != "bmp") {
+         Swal.fire({
+        title: "알림",
+        text: "이미지 파일만 등록이 가능합니다.",
+        icon: "warning",
+        confirmButtonText: "확인"
+      });
+        return;
+      }
+
+      $(this).siblings(".custom-file-label").html(fileName);
+    });
+  }
+  //색상 코드와 색상명 매핑 객체
+  const colorMapping ={
+	'#000000': '검정색',
+	'#FFFFFF': '흰색',
+	'#FF0000': '빨간색',
+	'#0000FF': '파란색',
+	'#FFFF00': '노란색',
+	'#00FF00': '초록색',
+	'#FFA500': '주황색',
+	'#800080': '보라색',
+	'#FFC0CB': '분홍색',
+	'#A52A2A': '갈색',
+	'#808080': '회색'
+  };
+  //색상명으로 색상코드 찾기
+  function findColorCodeByName(colorName){
+	for(const[code,name] of Object.entries(colorMapping)){
+		if(name == colorName){
+			return code;
+		}
+	}
+	return null;
+  }
+
+  //가장 가까운 색상 찾기(RGB 거리 기준)
+  function finidClosestColor(hexColor){
+	  // HEX를 RGB로 변환
+		const r = parseInt(hexColor.slice(1, 3), 16);
+		const g = parseInt(hexColor.slice(3, 5), 16);
+		const b = parseInt(hexColor.slice(5, 7), 16);
+		
+		let colorsestColor = null;
+		let minDistance = Infinity;
+		for(const colorCode of Object.keys(colorMapping)){
+			 const cr = parseInt(colorCode.slice(1, 3), 16);
+			const cg = parseInt(colorCode.slice(3, 5), 16);
+			const cb = parseInt(colorCode.slice(5, 7), 16);
+			
+			// 유클리드 거리 계산
+			const distance = Math.sqrt(
+			Math.pow(r - cr, 2) + 
+			Math.pow(g - cg, 2) + 
+			Math.pow(b - cb, 2)
+			);
+			
+			if(distance < minDistance){
+				minDistance = distance;
+				colorsestColor = colorCode;
+			}	
+		}
+		//일정 거리 이상이면 null을 반환 -> 너무 다른 색상이면 매핑하지 않음
+		return minDistance <100 ? colorsestColor : null;
+
+  }
+  //색상 코드와 색상명 연동 설정
+  function setupColorSync(){
+	const colorPicker = document.getElementById('color_c');
+	const colorText = document.getElementById('color_txt');
+	colorPicker.addEventListener('input',function(){		
+		const colorCode = this.value.toUpperCase();		
+		let closestColor = finidClosestColor(colorCode);
+		if(colorMapping[colorCode]){
+			colorText.value = colorMapping[colorCode];
+		}else if(closestColor){
+			colorText.value = colorMapping[closestColor];
+		}else{
+			colorText.value = '사용자 정의 색상';
+		}
+	});
+	//색상명 입력 시 색상 피커 업데이트
+	colorText.addEventListener('input',()=>{
+		const colorName = this.value;
+		let colorCode = findColorCodeByName(colorName);
+		if(colorCode){
+			colorPicker.value = colorCode;
+		}
+
+	});
+
+  }
+
+  // 옵션 추가 기능
+  function addOption() {
+    let index = 0;
+    var result = 0;
+    color_c = document.getElementById("color_c");//컬러팔렛트
+    var op_class = document.querySelector(".item_result");
+
+    color_c.addEventListener('input', function() {
+      result = this.value.toUpperCase();
+      console.log(result);
+    });
+
+    document.getElementById("opt").addEventListener('click', function() {
+      op_class.innerHTML += `<input type="hidden" name="atrDTOS[${index}].color" value="${result}">`;
+      var stock = document.getElementById("atr_stock").value;
+      var size = document.querySelector("select[name='size']").value;
+      color_txt = document.getElementById("color_txt").value;
+
+      console.log('클릭');
+      if(!result || !color_txt || !stock || !size) {
+        alert("모든 옵션 정보를 입력해주세요.");
+        return;
+      }
+      
+      // 옵션 항목 추가 (스타일 개선)
+      op_class.innerHTML += `
+        <div class="option-item">
+          <span><strong>색상:</strong> ${color_txt} (${result}), <strong>사이즈:</strong> ${size}, <strong>수량:</strong> ${stock}개</span>
+        </div>
+      `;
+      
+      op_class.innerHTML += `
+        <input type="hidden" name="atrDTOS[${index}].color_text" value="${color_txt}">
+        <input type="hidden" name="atrDTOS[${index}].size" value="${size}">
+        <input type="hidden" name="atrDTOS[${index}].stock_count" value="${stock}">
+      `;
+      
+      // 입력 필드 초기화
+      document.getElementById("color_txt").value = "";
+      document.getElementById("atr_stock").value = "";
+      
+      index++;
+    });
+  }
+</script>
+</body>
+</html>

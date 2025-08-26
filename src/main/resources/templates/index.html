@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	  xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+	<title>Home</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" type="image/png" href="../images/icons/favicon.png"/>
+	<link rel="stylesheet" type="text/css" href="../vendor/bootstrap/css/bootstrap.min.css">
+	<link rel="stylesheet" type="text/css" href="../fonts/font-awesome-4.7.0/css/font-awesome.min.css">
+	<link rel="stylesheet" type="text/css" href="../fonts/iconic/css/material-design-iconic-font.min.css">
+	<link rel="stylesheet" type="text/css" href="../fonts/linearicons-v1.0.0/icon-font.min.css">
+	<link rel="stylesheet" type="text/css" href="../vendor/animate/animate.css">
+	<link rel="stylesheet" type="text/css" href="../vendor/css-hamburgers/hamburgers.min.css">
+	<link rel="stylesheet" type="text/css" href="../vendor/animsition/css/animsition.min.css">
+	<link rel="stylesheet" type="text/css" href="../vendor/select2/select2.min.css">
+	<link rel="stylesheet" type="text/css" href="../vendor/perfect-scrollbar/perfect-scrollbar.css">
+	<link rel="stylesheet" type="text/css" href="../css/util.css">
+	<link rel="stylesheet" type="text/css" href="../css/main.css">
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="animsition">
+
+	<!-- Header -->
+<header class="spao-header">
+	<div class="spao-container">
+		<nav class="spao-nav">
+			<a href="/" class="spao-logo">SHOP MALL</a>
+			
+			<ul class="spao-menu">
+				<li class="spao-menu-item">
+					<a href="/item/cate?sex=W" class="spao-menu-link">우먼</a>
+					<ul class="spao-submenu">
+						<li class="spao-submenu-item"><a href="/item/cate?sex=W&largeItemType=O" class="spao-submenu-link">아우터</a></li>
+						<li class="spao-submenu-item"><a href="/item/cate?sex=W&largeItemType=T" class="spao-submenu-link">상의</a></li>
+						<li class="spao-submenu-item"><a href="/item/cate?sex=W&largeItemType=P" class="spao-submenu-link">하의</a></li>
+						<li class="spao-submenu-item"><a href="/item/cate?sex=W&largeItemType=D" class="spao-submenu-link">원피스</a></li>
+								</ul>
+							</li>
+				<li class="spao-menu-item">
+					<a href="/item/cate?sex=M" class="spao-menu-link">맨</a>
+					<ul class="spao-submenu">
+						<li class="spao-submenu-item"><a href="/item/cate?sex=M&largeItemType=O" class="spao-submenu-link">아우터</a></li>
+						<li class="spao-submenu-item"><a href="/item/cate?sex=M&largeItemType=T" class="spao-submenu-link">상의</a></li>
+						<li class="spao-submenu-item"><a href="/item/cate?sex=M&largeItemType=P" class="spao-submenu-link">하의</a></li>
+								</ul>
+							</li>
+				<li class="spao-menu-item">
+					<a href="/item/cate?sex=K" class="spao-menu-link">키즈</a>
+							</li>
+				<li class="spao-menu-item">
+					<a href="/item/cate?sale=y" class="spao-menu-link" style="color: #e31837;">세일</a>
+				</li>
+						</ul>
+			
+			<div class="spao-icons">
+				<div class="spao-search">
+					<input type="text" name="search-product" class="spao-search-input" placeholder="검색어를 입력하세요">
+					<button id="search" class="spao-search-button">
+						<i class="zmdi zmdi-search spao-search-icon"></i>
+					</button>
+					</div>
+
+				<div sec:authorize="isAnonymous()">
+					<a href="/loginForm" class="spao-menu-link" style="margin-right: 10px;">로그인</a>
+					<a href="/joinForm" class="spao-menu-link">회원가입</a>
+						</div>
+
+				<div sec:authorize="isAuthenticated()">
+					<a href="javascript:void(0)" onclick="logout()" class="spao-menu-link" style="margin-right: 10px;">로그아웃</a>
+					<a href="/user/mypage" class="spao-menu-link">마이페이지</a>
+				</div>
+				<!-- 관리자 메뉴 추가 -->
+			<div sec:authorize="hasRole('ROLE_ADMIN')" style="margin-left: 10px;">
+				<a href="/admin/item/new" class="spao-menu-link" style="margin-right: 10px;">상품등록</a>
+				<a href="/admin/items" class="spao-menu-link">관리자페이지</a>
+			</div>
+
+				<a href="/user/cart" class="spao-menu-link">
+							<i class="zmdi zmdi-shopping-cart"></i>
+						</a>
+
+				<a href="/user/likePage" class="spao-menu-link">
+							<i class="zmdi zmdi-favorite-outline"></i>
+						</a>
+					</div>
+				</nav>
+		</div>
+	</header>
+
+<!-- Main Content -->
+<main>
+	<!-- Weekly Best Section -->
+	<section class="spao-container">
+		<div class="spao-section-title">
+			<h2>WEEKLY BEST</h2>
+			</div>
+
+		<div class="spao-product-grid">
+			<th:block th:each="item : ${pop}" >
+				<div class="spao-product-item">
+					<div class="spao-product-img">
+						<a th:href="@{/item/{itemId}(itemId=${item.id})}">
+							<img th:src="${item.imgUrl}" th:alt="${item.itemNm}">
+						</a>
+						<span th:if="${item.discount_yn == 'y'}" class="spao-product-badge">SALE</span>
+						<!-- 좋아요 버튼 추가 -->
+						<div th:id="'likebtn_' + ${item.id}" class="spao-like-btn" onclick="like(this)">
+							<a href="javascript:void(0)" class="btn-like">
+								<i class="zmdi zmdi-favorite-outline"></i>
+							</a>
+						</div>
+						</div>
+					<div class="spao-product-info">
+						<a th:href="@{/item/{itemId}(itemId=${item.id})}" class="spao-product-title" th:text="${item.itemNm}"></a>
+						<div class="spao-product-price" th:if="${!#strings.isEmpty(item.discount_yn)}">
+							<span th:id="'bestSale_' + ${item.id}" class="spao-product-price-sale" th:text="${item.discountedPrice}"></span>
+							<span th:id="best" th:data-id="${item.id}" class="spao-product-price-original" th:text="${item.price}"></span>
+							<span th:id="best_count" class="spao-product-discount" th:text="${item.discount}+'%'"></span>
+						</div>
+						<div class="spao-product-price" th:if="${#strings.isEmpty(item.discount_yn)}">
+							<span th:id="best" th:data-id="${item.id}" class="spao-product-price-sale" th:text="${item.price}"></span>
+					</div>
+					</div>
+				</div>
+			</th:block>
+		</div>
+	</section>
+
+	<!-- New Arrivals Section -->
+	<section class="spao-container">
+		<div class="spao-section-title">
+			<h2>NEW ARRIVALS</h2>
+		</div>
+
+		<div class="spao-product-grid">
+			<th:block th:each="item : ${item}" >
+				<div class="spao-product-item">
+					<div class="spao-product-img">
+						<a th:href="@{/item/{itemId}(itemId=${item.id})}">
+							<img th:src="${item.imgUrl}" th:alt="${item.itemNm}">
+						</a>
+						<span th:if="${item.discount_yn == 'y'}" class="spao-product-badge">SALE</span>
+						<span class="spao-product-badge" style="background: #000;" th:unless="${item.discount_yn == 'y'}">NEW</span>
+						<div th:id="'likebtn_' + ${item.id}" class="spao-like-btn" onclick="like(this)">
+							<a href="javascript:void(0)" class="btn-like ">
+								<i class="zmdi zmdi-favorite-outline"></i>
+							</a>
+							</div>
+						</div>
+					<div class="spao-product-info">
+						<a th:href="@{/item/{itemId}(itemId=${item.id})}" class="spao-product-title" th:text="${item.itemNm}"></a>
+						<div class="spao-product-price" th:if="${!#strings.isEmpty(item.discount_yn)}">
+							<span th:id="'newSale_' + ${item.id}" class="spao-product-price-sale" th:text="${item.discountedPrice}"></span>
+							<span th:id="new" th:data-id="${item.id}" class="spao-product-price-original" th:text="${item.price}"></span>
+							<span th:id="new_count" class="spao-product-discount" th:text="${item.discount}+'%'"></span>
+											</div>
+						<div class="spao-product-price" th:if="${#strings.isEmpty(item.discount_yn)}">
+							<span th:id="new" th:data-id="${item.id}" class="spao-product-price-sale" th:text="${item.price}"></span>
+									</div>
+								</div>
+							</div>
+							</th:block>
+		</div>
+	</section>
+</main>
+
+<th:block th:replace="~{/include/footer}"></th:block>
+
+<script src="../vendor/jquery/jquery-3.2.1.min.js"></script>
+	<script src="../vendor/animsition/js/animsition.min.js"></script>
+	<script src="../vendor/bootstrap/js/popper.js"></script>
+	<script src="../vendor/bootstrap/js/bootstrap.min.js"></script>
+	<script src="../vendor/select2/select2.min.js"></script>
+	<script src="../vendor/daterangepicker/moment.min.js"></script>
+	<script src="../vendor/daterangepicker/daterangepicker.js"></script>
+	<script src="../vendor/slick/slick.min.js"></script>
+	<script src="../js/slick-custom.js"></script>
+	<script src="../vendor/parallax100/parallax100.js"></script>
+	<script src="../vendor/MagnificPopup/jquery.magnific-popup.min.js"></script>
+	<script src="../vendor/isotope/isotope.pkgd.min.js"></script>
+	<script src="../vendor/perfect-scrollbar/perfect-scrollbar.min.js"></script>
+	<script src="../js/main.js"></script>
+	<script src="../js/cookie.js"></script>
+
+<script>
+	var itemId;
+    $("#search").on("click",function(e){<!--검색 시 검색페이지로 이동-->
+      console.log("클릭");
+	  var quest = $(".spao-search-input").val();
+      console.log(quest);
+      if(quest == ""){
+     Swal.fire({
+		title:"Info",
+		text:"검색어를 입력하세요",
+		icon:"warning",
+		confirmButtonText:"확인"
+	 });
+      return;
+      }else{
+      location.href ="/item/search?searchBy="+quest;
+      }
+       });<!--검색 시 유효성 검사후 서버전달-->
+
+
+
+
+         function like(obj){
+        console.log("좋아요 실행");
+          itemId = obj.id.split('_')[1];
+          console.log(itemId);
+        var url = "/user/likes/" + itemId;
+        $.ajax({
+        url : url,
+        type : "POST",
+        cache   : false,
+        success : function(result, status){
+        console.log(result);
+        if(result == "S"){
+         	if( $("#likebtn_"+itemId).length != 0 ||  $("#popbtn_"+itemId).length !=0){
+         	console.log($("#likebtn_"+itemId).find('a'));
+         	 $("#likebtn_"+itemId).find('a').addClass('js-addedwish-b2');
+         	 $("#popbtn_"+itemId).find('a').addClass('js-addedwish-b2');
+         	}else if($("#likebtn_"+itemId).length != 0 ){
+         	$("#likebtn_"+itemId).find('a').addClass('js-addedwish-b2');
+         	}else if($("#popbtn_"+itemId).length !=0){
+         	 $("#popbtn_"+itemId).find('a').addClass('js-addedwish-b2');
+         	}
+        }else{
+         console.log("삭제");
+        	if( $("#likebtn_"+itemId).length != 0 ||  $("#popbtn_"+itemId).length !=0){
+         	  $("#likebtn_"+itemId).children('a').removeClass('js-addedwish-b2');
+         	 $("#popbtn_"+itemId).children('a').removeClass('js-addedwish-b2');
+         	}else if($("#likebtn_"+itemId).length != 0 ){
+         	$("#likebtn_"+itemId).children('a').removeClass('js-addedwish-b2');
+         	}else if($("#popbtn_"+itemId).length !=0){
+         	 $("#popbtn_"+itemId).children('a').removeClass('js-addedwish-b2');
+         	}
+        };
+
+        },
+       error : function(jqXHR, status, error){
+
+          if(jqXHR.status == '401'){  <!--엑세스 쿠키 재생성을 위해 서버에 다시 요청함-->
+		recallCookie(url,"POST");
+    } else{
+      Swal.fire({
+		title:"Error",
+		text:"오류가 발생했습니다.",
+		icon:"warning",
+		confirmButtonText:"확인"
+	 });
+      }
+           }
+             });
+    }<!--end좋아요-->
+
+
+</script>
+<script>
+	$(document).ready(function(){
+
+	bestItem();
+	newItem();
+	 $("input[name=userlike]").each(function(){
+	var id = $(this).val();
+	console.log(id);
+	if( $("#likebtn_"+id).length != 0 ||  $("#popbtn_"+id).length !=0){
+         	 $("#likebtn_"+id).children('a').addClass(' js-addedwish-b2');
+         	 $("#popbtn_"+id).children('a').addClass(' js-addedwish-b2');
+         	}else if($("#likebtn_"+id).length != 0 ){
+         	$("#likebtn_"+id).children('a').addClass(' js-addedwish-b2');
+         	}else if($("#popbtn_"+id).length !=0){
+         	 $("#popbtn_"+id).children('a').addClass(' js-addedwish-b2');
+         	}
+	});
+
+	});
+
+
+	function priceToString(price) {
+    return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+	}<!--1000단위 함수-->
+
+	function bestItem(){
+		let best_prices = document.querySelectorAll('#best');
+		best_prices.forEach(i=>{
+			let data = i.dataset.id;
+			let discount = document.getElementById('bestSale_'+data);
+			if(discount){
+			discount.innerText = priceToString(Math.ceil(discount.innerText / 100) * 100)+'원';
+			}
+			i.innerText = priceToString(i.innerText)+'원';
+		});
+	}
+
+	function newItem(){
+		let new_prices = document.querySelectorAll('#new');
+		new_prices.forEach(i=>{
+			let data = i.dataset.id;
+			let discount = document.getElementById('newSale_'+data);
+			if(discount){
+			discount.innerText = priceToString(Math.ceil(discount.innerText / 100) * 100)+'원';
+			}
+			i.innerText = priceToString(i.innerText)+'원';
+		});
+	}
+
+</script>
+
+
+</body>
+</html>

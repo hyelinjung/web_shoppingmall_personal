@@ -1,0 +1,56 @@
+
+--INSERT INTO item(item_id,item_dtl,item_nm,large_item_type,price,sell_status,stock,sub_item_type,sex,popular,discount,discount_yn,discounted_price)VALUES(1,'W','TEST','O',29900 ,'SELL',1000,'ja','K', 5 , 0.57 ,'y',12857)
+--INSERT INTO item(item_id,item_dtl,item_nm,large_item_type,price,sell_status,stock,sub_item_type,sex,popular,discount,discount_yn,discounted_price)VALUES(2,'W','TEST','O',111,'SELL','1000','ja','K',3,0.0,null,1000)
+--INSERT INTO item(item_id,item_dtl,item_nm,large_item_type,price,sell_status,stock,sub_item_type,sex,discount,discount_yn,discounted_price)VALUES(3,'W','TEST','O',1000,'SELL','1000','ja','K',0.0,null,1000)
+--INSERT INTO item(item_id,item_dtl,item_nm,large_item_type,price,sell_status,stock,sub_item_type,sex,discount,discount_yn,discounted_price)VALUES(4,'W','TEST','O',1000,'SELL','1000','ja','W',0.0,null,1000)
+--INSERT INTO item(item_id,item_dtl,item_nm,large_item_type,price,sell_status,stock,sub_item_type,sex,discount,discount_yn,discounted_price)VALUES(5,'W','TEST','O',1000,'SOLD_OUT','1000','ja','W',0.5,'y',500)
+--INSERT INTO item(item_id,item_dtl,item_nm,large_item_type,price,sell_status,stock,sub_item_type,sex,discount,discount_yn,discounted_price)VALUES(6,'M','TEST','O',1000,'SOLD_OUT','1000','ja','W',0.5,'y',500)
+--INSERT INTO item(item_id,item_dtl,item_nm,large_item_type,price,sell_status,stock,sub_item_type,sex,discount,discount_yn,discounted_price)VALUES(7,'M','TEST','O',1000,'SOLD_OUT','1000','ja','W',0.5,'y',500)
+--INSERT INTO item(item_id,item_dtl,item_nm,large_item_type,price,sell_status,stock,sub_item_type,sex,discount,discount_yn,discounted_price)VALUES(8,'M','TEST','O',1000,'SOLD_OUT','1000','ja','M',0.5,'y',500)
+--INSERT INTO item(item_id,item_dtl,item_nm,large_item_type,price,sell_status,stock,sub_item_type,sex,discount,discount_yn,discounted_price)VALUES(9,'M','TEST','O',1000,'SOLD_OUT','1000','ja','M',0.5,'y',500)
+--INSERT INTO item(item_id,item_dtl,item_nm,large_item_type,price,sell_status,stock,sub_item_type,sex,discount,discount_yn,discounted_price)VALUES(10,'K','TEST','O',1000,'SOLD_OUT','1000','ja','M',0.5,'y',500)
+--INSERT INTO item_atr(itematr_id,color,size,count,item_id)VALUES(1,'R','S',10,1)
+--INSERT INTO item_atr(itematr_id,color,size,count,item_id)VALUES(2,'R','M',10,1)
+--INSERT INTO item_atr(itematr_id,color,size,count,item_id)VALUES(3,'R','L',10,1)
+--INSERT INTO item_atr(itematr_id,color,size,count,item_id)VALUES(4,'B','S',10,1)
+--INSERT INTO item_atr(itematr_id,color,size,count,item_id)VALUES(5,'B','M',10,1)
+--INSERT INTO item_atr(itematr_id,color,size,count,item_id)VALUES(6,'B','L',10,1)
+--INSERT INTO item_atr(itematr_id,color,size,count,item_id)VALUES(7,'G','S',10,1)
+--INSERT INTO item_atr(itematr_id,color,size,count,item_id)VALUES(8,'G','M',10,1)
+--INSERT INTO item_atr(itematr_id,color,size,count,item_id)VALUES(9,'G','L',10,1)
+--
+--
+--
+--INSERT INTO ITEM_IMG(item_img_id,IMG_NM,IMG_ORIGIN_NM,IMG_URL,IMG_Yn,ITEM_ID)VALUES(1,'a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','주문완료1.png','/img/item/a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','Y',1)
+--INSERT INTO ITEM_IMG(item_img_id,IMG_NM,IMG_ORIGIN_NM,IMG_URL,IMG_Yn,ITEM_ID)VALUES(2,'a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','주문완료1.png','/img/item/a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','N',1)
+--INSERT INTO ITEM_IMG(item_img_id,IMG_NM,IMG_ORIGIN_NM,IMG_URL,IMG_Yn,ITEM_ID)VALUES(3,'a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','주문완료1.png','/img/item/a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','N',1)
+--INSERT INTO ITEM_IMG(item_img_id,IMG_NM,IMG_ORIGIN_NM,IMG_URL,IMG_Yn,ITEM_ID)VALUES(4,'a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','주문완료1.png','/img/item/a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','N',1)
+--INSERT INTO ITEM_IMG(item_img_id,IMG_NM,IMG_ORIGIN_NM,IMG_URL,IMG_Yn,ITEM_ID)VALUES(5,'a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','주문완료1.png','/img/item/a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','Y',2)
+--INSERT INTO ITEM_IMG(item_img_id,IMG_NM,IMG_ORIGIN_NM,IMG_URL,IMG_Yn,ITEM_ID)VALUES(6,'a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','주문완료1.png','/img/item/a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','Y',3)
+--INSERT INTO ITEM_IMG(item_img_id,IMG_NM,IMG_ORIGIN_NM,IMG_URL,IMG_Yn,ITEM_ID)VALUES(7,'a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','주문완료1.png','/img/item/a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','Y',4)
+--INSERT INTO ITEM_IMG(item_img_id,IMG_NM,IMG_ORIGIN_NM,IMG_URL,IMG_Yn,ITEM_ID)VALUES(8,'a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','주문완료1.png','/img/item/a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','Y',5)
+--INSERT INTO ITEM_IMG(item_img_id,IMG_NM,IMG_ORIGIN_NM,IMG_URL,IMG_Yn,ITEM_ID)VALUES(9,'a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','주문완료1.png','/img/item/a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','Y',6)
+--INSERT INTO ITEM_IMG(item_img_id,IMG_NM,IMG_ORIGIN_NM,IMG_URL,IMG_Yn,ITEM_ID)VALUES(10,'a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','주문완료1.png','/img/item/a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','Y',7)
+--INSERT INTO ITEM_IMG(item_img_id,IMG_NM,IMG_ORIGIN_NM,IMG_URL,IMG_Yn,ITEM_ID)VALUES(11,'a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','주문완료1.png','/img/item/a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','Y',8)
+--INSERT INTO ITEM_IMG(item_img_id,IMG_NM,IMG_ORIGIN_NM,IMG_URL,IMG_Yn,ITEM_ID)VALUES(12,'a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','주문완료1.png','/img/item/a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','Y',9)
+--INSERT INTO ITEM_IMG(item_img_id,IMG_NM,IMG_ORIGIN_NM,IMG_URL,IMG_Yn,ITEM_ID)VALUES(13,'a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','주문완료1.png','/img/item/a97c3da4-ef2c-448b-8b23-8bd487bf527a.png','Y',10)
+--
+
+--INSERT INTO MEMBER("MEMBER_ID","ADDR","EMAIL","PASSWORD","ROLE","USERNAME")VALUES(1,'15537경기 안산시 상록구 본삼로 1 (본오동)111','gkdldu4@naver.com','$2a$10$HXv8eeNxAJXj54R/8Tu3JujkQNAZCFlllshteOdIVGNl9aKW2d/JS','ROLE_USER','abc@naver.com')
+
+--INSERT INTO cart(cart_id,member_id)VALUES(1,1)
+--INSERT INTO cart_item(cart_id,cart_item_id,count,item_id)VALUES(1,1,1,3)
+--INSERT INTO cart_item(cart_id,cart_item_id,count,item_id)VALUES(1,2,1,3)
+
+--INSERT INTO REVIEW(REVIEW_ID,CONTEXT,REG_DATE_TIME,STAR,ITEM_ID,MEMBER_ID)VALUES(1,'TEST','2024-06-03 20:09:12.832155',4,1,1)
+--INSERT INTO REVIEW(REVIEW_ID,CONTEXT,REG_DATE_TIME,STAR,ITEM_ID,MEMBER_ID)VALUES(2,'TEST','2024-06-03 20:09:12.832155',2,1,1)
+--INSERT INTO REVIEW(REVIEW_ID,CONTEXT,REG_DATE_TIME,STAR,ITEM_ID,MEMBER_ID)VALUES(3,'TEST','2024-06-03 20:09:12.832155',1,1,1)
+--INSERT INTO REVIEW(REVIEW_ID,CONTEXT,REG_DATE_TIME,STAR,ITEM_ID,MEMBER_ID)VALUES(4,'TEST','2024-06-03 20:09:12.832155',5,1,1)
+--INSERT INTO REV_IMG(rev_Img_id,IMG_ORI_NM,IMG_URL,REVIEW_ID)VALUES(1,'화면 캡처 2024-05-15 193635.png','/img/item/fa9d7a4e-693c-4ec0-bbc4-cef1ac8fe9ba.png',1)
+--INSERT INTO REV_IMG(rev_Img_id,IMG_ORI_NM,IMG_URL,REVIEW_ID)VALUES(2,'화면 캡처 2024-05-15 193635.png','/img/item/fa9d7a4e-693c-4ec0-bbc4-cef1ac8fe9ba.png',2)
+--INSERT INTO REV_IMG(rev_Img_id,IMG_ORI_NM,IMG_URL,REVIEW_ID)VALUES(3,'화면 캡처 2024-05-15 193635.png','/img/item/fa9d7a4e-693c-4ec0-bbc4-cef1ac8fe9ba.png',3)
+----
+--
+--INSERT INTO likes(likes_id,item_id,member_id)VALUES(10,10,1)
+--INSERT INTO likes(likes_id,item_id,member_id)VALUES(9,9,1)
+--INSERT INTO likes(likes_id,item_id,member_id)VALUES(8,8,1)

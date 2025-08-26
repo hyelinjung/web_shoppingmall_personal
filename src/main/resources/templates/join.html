@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Join</title>
+	<!--===============================================================================================-->
+    <link rel="icon" type="image/png" href="../images/icons/favicon.png"/>
+	<!--===============================================================================================-->
+    <link rel="stylesheet" type="text/css" href="../vendor/bootstrap/css/bootstrap.min.css">
+	<!--===============================================================================================-->
+    <link rel="stylesheet" type="text/css" href="../fonts/font-awesome-4.7.0/css/font-awesome.min.css">
+	<!--===============================================================================================-->
+    <link rel="stylesheet" type="text/css" href="../fonts/iconic/css/material-design-iconic-font.min.css">
+	<!--===============================================================================================-->
+    <link rel="stylesheet" type="text/css" href="../fonts/linearicons-v1.0.0/icon-font.min.css">
+	<!--===============================================================================================-->
+    <link rel="stylesheet" type="text/css" href="../vendor/animate/animate.css">
+	<!--===============================================================================================-->
+    <link rel="stylesheet" type="text/css" href="../vendor/css-hamburgers/hamburgers.min.css">
+	<!--===============================================================================================-->
+    <link rel="stylesheet" type="text/css" href="../vendor/animsition/css/animsition.min.css">
+	<!--===============================================================================================-->
+    <link rel="stylesheet" type="text/css" href="../vendor/select2/select2.min.css">
+	<!--===============================================================================================-->
+    <link rel="stylesheet" type="text/css" href="../vendor/perfect-scrollbar/perfect-scrollbar.css">
+	<!--===============================================================================================-->
+    <link rel="stylesheet" type="text/css" href="../css/util.css">
+    <link rel="stylesheet" type="text/css" href="../css/main.css">
+    <!-- SweetAlert2 최신 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+<body class="animsition">
+
+<th:block th:replace="~{/include/header}"></th:block>
+
+<style>
+    .join-section {
+        padding: 60px 0;
+        background: #fafafa;
+    }
+
+    .join-container {
+        max-width: 460px;
+        margin: 0 auto;
+        padding: 50px 40px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+
+    .join-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .join-header h2 {
+        font-size: 26px;
+        font-weight: 700;
+        color: #000;
+        margin-bottom: 8px;
+    }
+
+    .join-header p {
+        color: #666;
+        font-size: 15px;
+    }
+
+    .input-group {
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+    }
+
+    .input-group label {
+        width: 15%;
+        font-size: 15px;
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 0;
+    }
+
+    .input-group input {
+        width: 85%;
+        height: 48px;
+        padding: 0 16px;
+        border: 1px solid #e1e1e1;
+        border-radius: 6px;
+        font-size: 15px;
+        transition: all 0.2s;
+    }
+
+    .input-group input:focus {
+        border-color: #000;
+        outline: none;
+    }
+
+    .input-group input::placeholder {
+        color: #aaa;
+    }
+
+    .address-wrap {
+        margin-bottom: 24px;
+    }
+
+    .address-wrap label {
+        display: block;
+        font-size: 15px;
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 8px;
+    }
+
+    .postcode-group {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+
+    .postcode-group input {
+        width: 140px;
+        height: 48px;
+        padding: 0 16px;
+        border: 1px solid #e1e1e1;
+        border-radius: 6px;
+        font-size: 15px;
+    }
+
+    .postcode-group button {
+        flex: 1;
+        height: 48px;
+        background: #000;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .postcode-group button:hover {
+        background: #c41e20;
+    }
+
+    .address-wrap input[type="text"] {
+        width: 100%;
+        height: 48px;
+        padding: 0 16px;
+        border: 1px solid #e1e1e1;
+        border-radius: 6px;
+        font-size: 15px;
+        margin-bottom: 8px;
+    }
+
+    .validation-message {
+        margin-top: 6px;
+        font-size: 13px;
+    }
+
+    .validation-message.success {
+        color: #2ecc71;
+    }
+
+    .validation-message.error {
+        color: #c41e20;
+    }
+
+    .terms-wrap {
+        margin: 32px 0;
+        padding: 20px;
+        background: #fafafa;
+        border-radius: 8px;
+    }
+
+    .terms-wrap label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        color: #333;
+        cursor: pointer;
+    }
+
+    .terms-wrap input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #000;
+    }
+
+    .join-button {
+        width: 100%;
+        height: 52px;
+        background: #000;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .join-button:hover {
+        background: #c41e20;
+    }
+
+    .error-message {
+        text-align: center;
+        color: #c41e20;
+        font-size: 14px;
+        margin: 16px 0;
+    }
+
+    .social-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 48px;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.2s;
+        padding: 0 20px;
+    }
+
+    .social-button img {
+        width: 24px;
+        height: 24px;
+        margin-right: 12px;
+        object-fit: contain;
+    }
+
+    .social-button.naver {
+        background: #03C75A;
+        color: white;
+    }
+
+    .social-button.naver img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .social-button.google {
+        background: white;
+        border: 1px solid #e1e1e1;
+        color: #333;
+    }
+
+    .social-button.google img {
+        width: 18px;
+        height: 18px;
+    }
+</style>
+
+<section class="join-section">
+    <div class="join-container">
+        <div class="join-header">
+            <h2>회원가입</h2>
+            <p>회원이 되어 다양한 혜택을 누려보세요</p>
+			</div>
+
+        <form id="joinForm" method="post" action="/join">
+            <div class="input-group">
+                <label for="username">아이디</label>
+                <input type="text" id="username" name="username" required 
+                    placeholder="영문, 숫자 조합 6-20자">
+                <div id="username_check" class="validation-message"></div>
+			</div>
+
+            <div class="input-group">
+                <label for="password">비밀번호</label>
+                <input type="password" id="password" name="password" required 
+                    placeholder="영문, 숫자, 특수문자 조합 8-20자">
+		</div>
+
+            <div class="input-group">
+                <label for="password_check">비밀번호 확인</label>
+                <input type="password" id="password_check" required 
+                    placeholder="비밀번호를 한번 더 입력해주세요">
+                <div id="pwd_check_msg" class="validation-message"></div>
+	        </div>
+
+            <div class="input-group">
+                <label for="email">이메일</label>
+                <div style="display: flex; width: 85%;">
+                    <input type="email" id="email" name="email" required 
+                        placeholder="example@domain.com" style="width: 75%; margin-right: 10px;">
+                    <button type="button" id="mail-check-btn" class="mail-check-btn" style="width: 25%; background: #000; color: white; border: none; border-radius: 6px; cursor: pointer;">인증번호 전송</button>
+                </div>
+                <div id="email_check" class="validation-message"></div>
+            </div>
+            
+            <!-- 동적으로 생성될 인증번호 입력 영역 (처음에는 숨김) -->
+            <div class="input-group" id="mail-auth-wrap" style="display: none;">
+                <label for="mail-auth">인증번호</label>
+                <div style="width: 85%;">
+                    <input type="text" id="mail-auth" placeholder="인증번호 6자리를 입력해주세요" style="width: 100%;">
+                    <div id="mail-auth-check" class="validation-message"></div>
+                    <div class="timer-wrap" style="text-align: right; margin-top: 5px; font-size: 13px; color: #c41e20;"></div>
+                </div>
+            </div>
+
+            <div class="address-wrap">
+                <label>주소</label>
+                <div class="postcode-group">
+                    <input type="text" id="sample6_postcode" name="addr" 
+                        placeholder="우편번호" style="width: 80%;">
+                    <button type="button" style="font-size: 10px;" onclick="sample6_execDaumPostcode()">
+                        우편번호 찾기
+				</button>
+		</div>
+                <input type="text" id="sample6_address" name="addr1" 
+                    placeholder="기본주소" readonly>
+                <input type="text" id="sample6_detailAddress" name="addr2" 
+                    placeholder="상세주소를 입력해주세요">
+		</div>
+
+            <div class="terms-wrap">
+                <label>
+                    <input type="checkbox" id="terms" required>
+                    <span>이용약관 및 개인정보처리방침에 동의합니다</span>
+                </label>
+					</div>
+
+            <button type="submit" class="join-button">가입하기</button>
+        </form>
+
+        <div class="social-login"style="margin-top: 20px;">
+           
+            <div class="social-buttons">
+                <a href="/oauth2/authorization/naver" class="social-button naver">                   
+                    네이버로 시작하기
+                </a>
+                <a href="/oauth2/authorization/google" class="social-button google">                    
+                    구글로 시작하기
+					</a>
+				</div>
+			</div>
+		</div>
+</section>
+
+<th:block th:replace="~{/include/footer}"></th:block>
+
+<script src="../vendor/jquery/jquery-3.2.1.min.js"></script>
+<script src="../vendor/animsition/js/animsition.min.js"></script>
+<script src="../vendor/bootstrap/js/popper.js"></script>
+<script src="../vendor/bootstrap/js/bootstrap.min.js"></script>
+<script src="../vendor/select2/select2.min.js"></script>
+<script>
+	$(".js-select2").each(function(){
+        $(this).select2({
+            minimumResultsForSearch: 20,
+            dropdownParent: $(this).next('.dropDownSelect2')
+        });
+    })
+</script>
+<script src="../vendor/daterangepicker/moment.min.js"></script>
+<script src="../vendor/daterangepicker/daterangepicker.js"></script>
+<script src="../vendor/slick/slick.min.js"></script>
+<script src="../js/slick-custom.js"></script>
+<script src="../vendor/parallax100/parallax100.js"></script>
+<script>
+    $('.parallax100').parallax100();
+</script>
+<script src="../vendor/MagnificPopup/jquery.magnific-popup.min.js"></script>
+<script>
+    $('.gallery-lb').each(function() {
+        $(this).magnificPopup({
+            delegate: 'a',
+            type: 'image',
+            gallery: {
+                enabled:true
+            },
+            mainClass: 'mfp-fade'
+        });
+    });
+</script>
+<script src="../vendor/isotope/isotope.pkgd.min.js"></script
+<cript src="../vendor/perfect-scrollbar/perfect-scrollbar.min.js"></script>
+<script>
+	$('.js-pscroll').each(function(){
+        $(this).css('position','relative');
+        $(this).css('overflow','hidden');
+        var ps = new PerfectScrollbar(this, {
+            wheelSpeed: 1,
+            scrollingThreshold: 1000,
+            wheelPropagation: false,
+        });
+
+        $(window).on('resize', function(){
+            ps.update();
+        })
+    });
+</script>
+<script src="../js/main.js"></script>
+<script src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+
+<script>
+       function sample6_execDaumPostcode() {
+            new daum.Postcode({
+                oncomplete: function(data) {
+            var addr = '';
+            if (data.userSelectedType === 'R') {
+                        addr = data.roadAddress;
+            } else {
+                        addr = data.jibunAddress;
+                    }
+
+                    document.getElementById('sample6_postcode').value = data.zonecode;
+            document.getElementById('sample6_address').value = addr;
+            document.getElementById('sample6_detailAddress').focus();
+                }
+            }).open();
+        }
+
+$(document).ready(function(){
+    var pwdValid = false;
+    var emailValid = false;
+    var mailAuthValid = false;
+    var authCode ="" //서버로부터 받은 인증코드 저장
+    var timer; //타이머 변수
+    var timeLeft =180; //3분 타이머
+
+    // 비밀번호 확인
+    $("#password_check").on("input", function(){
+        var pwd = $("#password").val();
+        var pwdCheck = $(this).val();
+        var msgDiv = $("#pwd_check_msg");
+
+        if(pwd === pwdCheck) {
+            msgDiv.text("비밀번호가 일치합니다")
+                .removeClass("error").addClass("success");
+            pwdValid = true;
+        } else {
+            msgDiv.text("비밀번호가 일치하지 않습니다")
+                .removeClass("success").addClass("error");
+            pwdValid = false;
+          }
+    });
+
+    // 이메일 중복 체크
+    $("#email").on("change", function(){
+        var email = $(this).val();
+        $.ajax({
+            url: "/check/email",
+            type: "GET",
+            data: { email: email },
+            success: function(result){
+                var msgDiv = $("#email_check");
+                if(result) {
+                    msgDiv.text("사용 가능한 이메일입니다")
+                        .removeClass("error").addClass("success");
+                    emailValid = true;
+                } else {
+                    msgDiv.text("이미 사용중인 이메일입니다")
+                        .removeClass("success").addClass("error");
+                    emailValid = false;
+                }
+            }
+        });
+    });
+ // 이메일 인증번호 전송 버튼 클릭 이벤트
+    $("#mail-check-btn").on("click", function() {
+        var email = $("#email").val();
+        if(!email) {
+            Swal.fire({
+                title: '알림',
+                text: '이메일을 입력해주세요.',
+                icon: 'warning',
+                confirmButtonText: '확인',
+                confirmButtonColor: '#000'
+            });
+            return;
+        }
+        
+        // 이메일 형식 검증
+        var emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+        if(!emailRegex.test(email)) {
+            Swal.fire({
+                title: '알림',
+                text: '올바른 이메일 형식이 아닙니다.',
+                icon: 'warning',
+                confirmButtonText: '확인',
+                confirmButtonColor: '#000'
+            });
+            return;
+        }
+        //버튼 비활성화 및 로딩 표시
+        var $btn = $(this);
+        var originalText = $btn.text();
+        $btn.prop('disabled',true).text('인증번호 전송 중...');
+
+        //서버에 인증 요청
+       $.ajax({
+            url: "/mailCheck/" + email,
+            type: "GET",
+            success: function(data) {
+                // 인증번호 저장
+                authCode = data;
+                console.log(authCode);
+                // 인증번호 입력 영역 표시
+                $("#mail-auth-wrap").show();
+                
+                // 타이머 시작
+                startTimer();
+                
+                Swal.fire({
+                    title: '인증번호 전송 완료',
+                    text: '입력하신 이메일로 인증번호가 전송되었습니다.',
+                    icon: 'success',
+                    confirmButtonText: '확인',
+                    confirmButtonColor: '#000'
+                });
+                
+                // 버튼 원래대로 복구
+                $btn.prop('disabled', false).text(originalText);
+            },
+            error: function(err) {
+                console.error(err);
+                Swal.fire({
+                    title: '오류',
+                    text: '인증번호 전송에 실패했습니다. 다시 시도해주세요.',
+                    icon: 'error',
+                    confirmButtonText: '확인',
+                    confirmButtonColor: '#000'
+                });
+                
+                // 버튼 원래대로 복구
+                $btn.prop('disabled', false).text(originalText);
+            }
+        });
+    });
+
+    //타이머 함수
+    function startTimer(){
+        timeLeft = 180;
+        clearInterval(timer);
+        updateTimerDisplay();
+
+        //1초 마다 타이머 업데이트
+        timer = setInterval(function(){
+            timeLeft --;
+            updateTimerDisplay();
+
+            if(timeLeft <=0){
+                clearInterval(timer);
+                authCode ='';
+                mailAuthValid = false;
+                $("#mail-auth-check").text("인증 시간이 만료되었습니다. 다시 인증해주세요.")
+                    .removeClass("success").addClass("error");
+            }
+        },1000);
+        
+    }
+
+    //타이머 표시 업데이트 함수
+    function updateTimerDisplay(){
+        var minutes = Math.floor(timeLeft/60);
+        var seconds = timeLeft % 60;
+       $(".timer-wrap").text(minutes + ":" + (seconds < 10 ? "0" : "") + seconds);
+    }
+
+    //인증번호 입력 실시간 확인
+    $("#mail-auth").on("input", function(){
+        var inputCode = $(this).val();
+        var $msgDiv = $("#mail-auth-check");
+        if(inputCode === authCode) {
+            $msgDiv.text("인증번호가 일치합니다")
+                .removeClass("error").addClass("success");
+            mailAuthValid = true;
+            
+            // 타이머 중지
+            clearInterval(timer);
+            $(".timer-wrap").text("인증 완료").css("color", "#2ecc71");
+        } else {
+            $msgDiv.text("인증번호가 일치하지 않습니다")
+                .removeClass("success").addClass("error");
+            mailAuthValid = false;
+        }
+    });
+
+
+    // 폼 제출
+    $("#joinForm").on("submit", function(e){
+        if(!pwdValid || !mailAuthValid) {
+            e.preventDefault();
+            var errorMsg = "다음 항목을 확인해주세요:\n";
+            if(!pwdValid) errorMsg += "- 비밀번호 확인\n";
+            if(!mailAuthValid) errorMsg += "- 이메일 인증\n";
+            
+            Swal.fire({
+                title: '입력 오류',
+                text: errorMsg,
+                icon: 'warning',
+                confirmButtonText: '확인',
+                confirmButtonColor: '#000'
+            });
+        }
+    });
+});
+</script>
+</body>
+</html>

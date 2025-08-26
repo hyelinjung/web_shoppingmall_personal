@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html"
+	  xmlns:margin-bottom="http://www.w3.org/1999/xhtml" xmlns:color="http://www.w3.org/1999/xhtml"
+	  xmlns:font-size="http://www.w3.org/1999/xhtml" xmlns:font-weight="http://www.w3.org/1999/xhtml">
+<th:block th:replace="~{/include/header}"></th:block>
+
+	<!-- breadcrumb -->
+	<div class="container" style="margin-top: 50px;">
+		<div class="bread-crumb flex-w p-l-25 p-r-15 p-t-30 p-lr-0-lg">
+			<a th:href="@{/}" class="stext-109 cl8 hov-cl1 trans-04">
+				Home
+				<i class="fa fa-angle-right m-l-9 m-r-10" aria-hidden="true"></i>
+			</a>
+
+			<a th:href="@{'/item/cate?sex='+${itemDto.sex}}" class="stext-109 cl8 hov-cl1 trans-04" th:text="${itemDto.sex}">
+				Men
+				<i class="fa fa-angle-right m-l-9 m-r-10" aria-hidden="true"></i>
+			</a>
+
+			<span class="stext-109 cl4" th:text="${itemDto.itemNm}" style="    margin-left: 20px;">
+				Lightweight Jacket
+			</span>
+		</div>
+	</div>
+		
+
+	<!-- Product Detail -->
+	<section class="sec-product-detail bg0 p-t-65 p-b-60">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-6 col-lg-7 p-b-30">
+					<div class="p-l-25 p-r-30 p-lr-0-lg">
+						<div class="wrap-slick3 flex-sb flex-w">
+
+
+
+							<div class="slick3 gallery-lb">
+								<div class="item-slick3" data-thumb="images/product-detail-01.jpg">
+									<div class="wrap-pic-w pos-relative">
+										<img th:src="${itemDto.itemImgDtoList[0].itemOriginNm}" alt="IMG-PRODUCT">
+
+										<a class="flex-c-m size-108 how-pos1 bor0 fs-16 cl10 bg0 hov-btn3 trans-04" th:href="@{${itemDto.itemImgDtoList[0].itemOriginNm}}">
+											<i class="fa fa-expand"></i>
+										</a>
+									</div>
+								</div>
+
+
+
+
+							</div>
+						</div>
+					</div>
+				</div>
+					
+				<div class="col-md-6 col-lg-5 p-b-30">
+					<div class="p-r-50 p-t-5 p-lr-0-lg">
+						<h4 class="mtext-105 cl2 js-name-detail p-b-14" th:text="${itemDto.itemNm}" th:id="item_nm">
+							Lightweight Jacket
+						</h4>
+						<input type="hidden" th:id="itemId" th:value="${itemDto.id}">
+
+						<span style="background-color: black;margin-bottom: 20px;" th:if="${itemDto.sellStatus.name() == 'SELL'}" class="badge badge-primary mgb-15">
+                                 판매중
+                         </span>
+						<span style="margin-right: 1000px;margin-bottom: 20px;" th:unless="${itemDto.sellStatus.name() == 'SELL'}" class="badge btn-danger mgb-15" >
+                            품절
+                         </span>
+						<input type="hidden" th:value="${itemDto.price}" id="price" name="price">
+						<input type="hidden" th:value="${itemDto.discountedPrice}" id="discountedPrice" name="maindiscountedPrice"> <!--할인가-->
+						<input type="hidden" th:value="${itemDto.discount}" id="discount" name="discount"> <!--할인가-->
+						<input type="hidden" th:value="${itemDto.discount_yn}" id="discount_yn" name="discount_yn"> <!--할인가-->
+
+
+						<!--가격-->
+						<div th:if="${!#strings.isEmpty(itemDto.discount_yn)}" class="price-box" style="margin-bottom: 30px;">
+						    <div class="discount-price" style="font-size: 24px; font-weight: 600; color: #000; margin-bottom: 5px;">
+						        <span th:text="${itemDto.discountedPrice}" th:id="salep">19,900</span>
+						        <span style="font-size: 16px;">원</span>
+						        <span class="discount-rate" style="color: #ff4949; margin-left: 8px; font-size: 16px;" th:text="${(itemDto.discount * 10)*0.1} +'%'" id="dcount">50%</span>
+						    </div>
+						    <div class="original-price" style="font-size: 14px; color: #999; text-decoration: line-through;">
+						        <span th:text="${itemDto.price}" th:id="ori">39,900</span>
+						        <span>원</span>
+						    </div>
+						</div>
+						<div th:if="${#strings.isEmpty(itemDto.discount_yn)}" class="price-box" style="margin-bottom: 30px;">
+						    <div class="regular-price" style="font-size: 24px; font-weight: 600; color: #000;">
+						        <span th:text="${itemDto.price}" th:id="ori"></span>
+						        <span style="font-size: 16px;">원</span>
+						    </div>
+						</div>
+
+						<!--컬러-->
+						<div>
+							<div th:each="i,d: ${itemDto.atrDTOMap}">
+								<input type="hidden" th:value="${i.key}" th:data-index="${d.index}" th:id="atr_key">
+								<div th:each="j,t : ${i.value}">
+									<input type="hidden" th:value="${j.atr_id}" th:id="'atr_id'+${t.index}" th:data-id="${d.index}">
+									<input type="hidden" th:value="${j.size}"  th:id="'atr_size'+${d.index}" th:data-id="${t.index}">
+									<input type="hidden" th:value="${j.stock_count}" th:id="'atr_stock_'+${j.atr_id}" >
+								</div>
+
+							</div>
+
+						</div>
+						<!--컬러 ui-->
+						<div class="option-section" style="margin-bottom:30px;">
+    <div class="section-title" style="font-size:14px; font-weight:500; margin-bottom:10px; color:#666;">색상</div>
+    <div class="option-wrap" style="display:flex; gap:8px; flex-wrap:wrap;">
+        <div th:id="color_btn" class="color-buttons"></div>
+    </div>
+</div>
+
+<!--사이즈 ui-->
+<div class="option-section" style="margin-bottom:30px;">
+    <div class="section-title" style="font-size:14px; font-weight:500; margin-bottom:10px; color:#666;">사이즈</div>
+    <div class="option-wrap" style="display:flex; gap:8px; flex-wrap:wrap;">
+        <div th:id="size_btn" class="size-buttons"></div>
+    </div>
+</div>
+
+<!--선택된 옵션 목록-->
+<div class="selected-options" style="margin-top:30px; border-top:1px solid #eee; padding-top:20px;">
+    <table th:id="count_table" style="width:100%;"></table>
+</div>
+
+<style>
+.color-button, .size-button {
+    padding: 8px 16px;
+    border: 1px solid #ddd;
+    background: white;
+    font-size: 13px;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s;
+    min-width: 65px;
+    text-align: center;
+}
+
+.color-button:hover, .size-button:hover {
+    border-color: #666;
+}
+
+.color-button.selected, .size-button.selected {
+    border: 1px solid #000;
+    font-weight: 500;
+    background: #000;
+   
+}
+
+.quantity-wrapper {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+}
+
+.btn-qty {
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: none;
+    font-size: 16px;
+    color: #666;
+    cursor: pointer;
+}
+
+.btn-qty:hover {
+    background: #f5f5f5;
+}
+
+.qty-input {
+    width: 45px;
+    height: 28px;
+    border: none;
+    border-left: 1px solid #ddd;
+    border-right: 1px solid #ddd;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* 선택된 옵션 스타일 */
+#count_table tr {
+    border-bottom: 1px solid #eee;
+}
+
+#count_table td {
+    padding: 15px 10px;
+    vertical-align: middle;
+}
+
+.option-info {
+    font-size: 13px;
+    color: #333;
+}
+
+.option-detail {
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+}
+
+.option-price {
+    font-size: 14px;
+    font-weight: 500;
+    color: #000;
+    text-align: right;
+}
+</style>
+
+						<!--수량 ui-->
+						<div style="border-top:1px solid #ccc;margin 20px 0;">
+							<table th:id="count_table">
+
+							</table>
+
+						</div>
+
+						<!--  -->
+						<div class="p-t-33">
+							<!--<div class="flex-w flex-r-m p-b-10">
+								<div class="size-204 flex-w flex-m respon6-next">
+									<div class="wrap-num-product flex-w m-r-20 m-tb-10" onclick="getCount()">
+										<div class="btn-num-product-down cl8 hov-btn3 trans-04 flex-c-m">
+											<i class="fs-16 zmdi zmdi-minus"></i>
+										</div>
+
+										<input class="mtext-104 cl3 txt-center num-product" type="number" id="count" name="num-product" value="1" >
+
+										<div class="btn-num-product-up cl8 hov-btn3 trans-04 flex-c-m">
+											<i class="fs-16 zmdi zmdi-plus"></i>
+										</div>
+									</div>
+
+								</div>
+							</div>-->
+
+							<!--  -->
+
+						</div>
+
+						<!--총 상품금액-->
+<div class="total-price-section" style="margin-top: 40px; padding: 20px 0; border-top: 1px solid #eee; border-bottom: 1px solid #eee;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div style="font-size: 16px; color: #000;">총 상품금액</div>
+        <div style="font-size: 24px; font-weight: 600; color: #000;">
+            <span id="totalPrice">0</span>
+            <span style="font-size: 16px;">원</span>
+        </div>
+    </div>
+</div>
+
+<!--버튼 영역-->
+<div class="button-group" style="display: flex; gap: 8px; margin-top: 20px;">
+    <div th:if="${itemDto.sellStatus.name() == 'SELL'}" style="display: flex; gap: 8px; width: 100%;">
+        <button class="like-button" onclick="like(this)" th:id="'likebtn_'+${itemDto.id}" 
+            style="width: 52px; height: 52px; border: 1px solid #ddd; background: white; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;">
+            <a href="javascript:void(0)" class="btn-like" th:data-liked="${itemDto.liked}">
+                <img class="icon-heart1 dis-block trans-04" th:style="${itemDto.liked ? 'display: none;' : ''}" src="../images/icons/icon-heart-01.png" alt="ICON">
+                <img class="icon-heart2 dis-block trans-04 ab-t-l" th:style="${itemDto.liked ? '' : 'display: none;'}" src="../images/icons/icon-heart-02.png" alt="ICON">
+            </a>
+        </button>
+        <button class="cart-button" onclick="getCart()" 
+            style="flex: 1; height: 52px; border: 1px solid #000; background: white; color: #000; font-size: 16px; font-weight: 500; cursor: pointer;">
+            장바구니
+        </button>
+        <button class="buy-button" onclick="getOrder()" 
+            style="flex: 1; height: 52px; border: none; background: #000; color: white; font-size: 16px; font-weight: 500; cursor: pointer;">
+            바로 구매
+        </button>
+    </div>
+    <div th:unless="${itemDto.sellStatus.name() == 'SELL'}" style="width: 100%;">
+        <button class="sold-out-button" 
+            style="width: 100%; height: 52px; background: #999; color: white; font-size: 16px; font-weight: 500; border: none; cursor: not-allowed;">
+            품절
+        </button>
+    </div>
+</div>
+				
+					</div>
+				</div>
+			</div>
+
+			<div class="bor10 m-t-50 p-t-43 p-b-40">
+				<!-- Tab01 -->
+				<div class="tab01">
+					<!-- Nav tabs -->
+					<ul class="nav nav-tabs" role="tablist">
+						<li class="nav-item p-b-10">
+							<a class="nav-link active" data-toggle="tab" href="#description" role="tab">Description</a>
+						</li>
+
+						<li class="nav-item p-b-10">
+							<a class="nav-link" data-toggle="tab" href="#information" role="tab">Additional information</a>
+						</li>
+
+						<li class="nav-item p-b-10">
+							<a class="nav-link" data-toggle="tab" href="#reviews" role="tab" th:text="'Reviews ('+${recount}+')'"></a>
+						</li>
+					</ul>
+
+					<!-- Tab panes -->
+					<div class="tab-content p-t-43">
+						<!-- - -->
+						<div class="tab-pane fade show active" id="description" role="tabpanel">
+							<div class="how-pos2 p-lr-15-md">
+								<div th:each="img, status: ${itemDto.itemImgDtoList}" class="text-center">
+									<img th:if="${not #strings.isEmpty(img)}" th:src="${img.itemOriginNm}"  class="rounded mgb-15" width="800">
+								</div>
+							</div>
+						</div>
+
+						<!-- - -->
+						<div class="tab-pane fade" id="information" role="tabpanel">
+							<div class="row">
+								<div class="col-sm-10 col-md-8 col-lg-6 m-lr-auto">
+									<ul class="p-lr-28 p-lr-15-sm">
+										<li class="flex-w flex-t p-b-7">
+											<span class="stext-102 cl3 size-205">
+												Weight
+											</span>
+
+											<span class="stext-102 cl6 size-206">
+												0.79 kg
+											</span>
+										</li>
+
+										<li class="flex-w flex-t p-b-7">
+											<span class="stext-102 cl3 size-205">
+												Dimensions
+											</span>
+
+											<span class="stext-102 cl6 size-206">
+												110 x 33 x 100 cm
+											</span>
+										</li>
+
+										<li class="flex-w flex-t p-b-7">
+											<span class="stext-102 cl3 size-205">
+												Materials
+											</span>
+
+											<span class="stext-102 cl6 size-206">
+												60% cotton
+											</span>
+										</li>
+
+										<li class="flex-w flex-t p-b-7">
+											<span class="stext-102 cl3 size-205">
+												Color
+											</span>
+
+											<span class="stext-102 cl6 size-206">
+												Black, Blue, Grey, Green, Red, White
+											</span>
+										</li>
+
+										<li class="flex-w flex-t p-b-7">
+											<span class="stext-102 cl3 size-205">
+												Size
+											</span>
+
+											<span class="stext-102 cl6 size-206">
+												XL, L, M, S
+											</span>
+										</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+
+						<!-- - -->
+						<div class="tab-pane fade" id="reviews" role="tabpanel">
+							<!-- Review Summary -->
+							<div class="review-summary" style="background: #f8f9f9; padding: 30px; border-radius: 8px; margin-bottom: 40px;">
+								<div class="summary-content" style="display: flex; align-items: center; justify-content: space-between;">
+									<!--<div class="rating-display d-flex align-items-center">
+										<div class="star-icon" style="font-size: 48px; color: #ffc107; margin-right: 15px;">★</div>
+										<div class="rating-score" style="font-size: 36px; font-weight: 700; color: #111;" th:text="${averageRating}">0.0</div>
+									</div>
+									<div class="rating-text">
+										<div class="satisfaction-level" style="font-size: 16px; color: #111;">
+											<b th:text="${satisfactionPercentage}">98%</b>의 구매자가 이 상품에 만족합니다.
+										</div>
+									</div>-->
+									<div class="review-button">
+										<button class="js-new-review-write-button" style="background: #111; color: white; border: none; padding: 12px 24px; border-radius: 4px; font-weight: 600; cursor: pointer;">
+											상품 리뷰 작성하기
+										</button>
+									</div>
+								</div>
+							</div>
+
+							<!-- Review List -->
+							<div class="review-list" th:if="${revDto != null and revDto.hasContent()}">
+								<div th:each="rev : ${revDto.content}" class="review-item" style="background: white; border: 1px solid #e5e5e5; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
+									<div class="review-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+										<div class="reviewer-info" style="display: flex; align-items: center; gap: 12px;">
+											<div class="reviewer-avatar" style="width: 40px; height: 40px; border-radius: 50%; background: #f8f9f9; display: flex; align-items: center; justify-content: center;">
+												<img src="../images/person.png" alt="AVATAR" style="width: 24px; height: 24px;">
+											</div>
+											<div class="reviewer-name" style="font-weight: 600; color: #111;" th:text="${rev.name}"></div>
+										</div>
+										<div class="review-rating" style="display: flex; gap: 2px;">
+											<span th:each="num: ${#numbers.sequence(1,5)}"
+												  th:style="${rev != null and rev.star != null and rev.star >= num} ? 'color: #ffc107;' : 'color: #e5e5e5;'"
+												  style="font-size: 16px;">★</span>
+										</div>
+
+									</div>
+									
+									<div class="review-content d-flex align-items-start">
+										<div th:if="${rev.imgUrl != null and !#strings.isEmpty(rev.imgUrl)}" class="review-image mr-3">
+											<img th:src="${rev.imgUrl}" alt="Review Image" style="width: 150px; height: auto; border-radius: 4px;">
+										</div>
+										<div class="review-text" style="color: #333; line-height: 1.6;" th:text="${rev.text}"></div>
+									</div>
+								</div>
+							</div>
+							<div th:if="${revDto == null or !revDto.hasContent()}" style="text-align: center; padding: 40px; color: #777;">
+								작성된 리뷰가 없습니다.
+							</div>
+
+							<!-- Pagination -->
+							<div th:if="${revDto != null and revDto.totalPages > 1}" th:with="start=${(revDto.number/maxPage)*maxPage + 1}, end=${(revDto.totalPages == 0) ? 1 : (start + (maxPage - 1) < revDto.totalPages ? start + (maxPage - 1) : revDto.totalPages)}" class="pagination-section" style="text-align: center; margin-top: 40px;">
+								<ul class="pagination justify-content-center" style="gap: 8px;">
+									<li class="page-item" th:each="page: ${#numbers.sequence(start, end)}" th:classappend="${revDto.number eq page-1 ? 'active' : ''}">
+										<a th:onclick="'javascript:page(' + ${page - 1} + ')'" class="page-link" style="border: 1px solid #ddd; padding: 8px 12px; color: #111; text-decoration: none; border-radius: 4px;">[[${page}]]</a>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+		<div class="bg6 flex-c-m flex-w size-302 m-t-73 p-tb-15">
+		</div>
+	</section>
+
+
+	<!-- Related Products --> <!--성별 카테고리가 같은 상품 끼리-->
+	<section class="sec-relate-product bg0 p-t-45 p-b-105">
+		<div class="container">
+			<div class="p-b-45">
+				<h3 class="ltext-106 cl5 txt-center">
+					이 상품과 관련있는 상품
+				</h3>
+			</div>
+
+			<!-- Slide2 -->
+			<div class="wrap-slick2">
+				<div class="slick2">
+					<div th:each="relate, i: ${relateDto}">
+						<div class="item-slick2 p-l-15 p-r-15 p-t-15 p-b-15">
+						<!-- Block2 -->
+						<div class="block2">
+							<div class="block2-pic hov-img0">
+								<img th:src="${relate.imgUrl}" >
+
+								<!--<a href="#" class="block2-btn flex-c-m stext-103 cl2 size-102 bg0 bor2 hov-btn1 p-lr-15 trans-04 js-show-modal1">
+									Quick View
+								</a>-->
+							</div>
+
+							<div class="block2-txt flex-w flex-t p-t-14">
+								<div class="block2-txt-child1 flex-col-l ">
+									<a th:href="'/item/'+${relate.id}" class="stext-104 cl4 hov-cl1 trans-04 js-name-b2 p-b-6" th:text="${relate.itemNm}">
+										Esprit Ruffle Shirt
+									</a>
+
+									<div th:if="${!#strings.isEmpty(relate.discount_yn)}">
+										<div class="price_box" style="position: relative;width: 250px;">
+											<span class="price " style="font-size: 16px;color: #1a1a1a;font-weight: 500;margin-right: 10px;"th:text="${relate.discountedPrice}" th:id="'relation_'+${i.index}">19,900</span>
+											<span class="custom  through" style="font-size: 14px;color: #9E9E9E;text-decoration: line-through;font-weight: 400;margin-right: 5px;" th:text="${relate.price}" th:id="relation" th:data-id="${i.index}">39,900</span>
+											<span class="custom  through" style="font-size: 16px;color: #c41e20;" th:text="${(relate.discount * 10)*0.1}+'%'" th:id="'dc_'+${i.index}">50%</span>
+										</div>
+									</div>
+									<div th:if="${#strings.isEmpty(relate.discount_yn)}">
+										<span class="stext-105 cl3">
+											<div class="main_nm" th:text="${relate.price}" style="font-size: 16px;color: #1a1a1a;font-weight: 500;" th:id="relation"></div>
+										</span>
+									</div>
+								</div>
+
+								<div class="block2-txt-child2 flex-r p-t-3" onclick="like(this)" th:id="'likebtn_'+${relate.id}">
+									<a href="javascript:void(0)" class="btn-like">
+										<img class="icon-heart1 dis-block trans-04" src="../images/icons/icon-heart-01.png" alt="ICON">
+										<img class="icon-heart2 dis-block trans-04 ab-t-l" src="../images/icons/icon-heart-02.png" alt="ICON">
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+		
+
+	<!-- Footer -->
+	<block th:replace="~{/include/footer}"></block>
+
+
+	<!-- Back to top -->
+	<div class="btn-back-to-top" id="myBtn">
+		<span class="symbol-btn-back-to-top">
+			<i class="zmdi zmdi-chevron-up"></i>
+		</span>
+	</div>
+
+	<!-- Modal1 -->
+	<div class="wrap-modal1 js-modal1 p-t-60 p-b-20">
+		<div class="overlay-modal1 js-hide-modal1"></div>
+
+		<div class="container">
+			<div class="bg0 p-t-60 p-b-30 p-lr-15-lg how-pos3-parent">
+				<button class="how-pos3 hov3 trans-04 js-hide-modal1">
+					<img src="../images/icons/icon-close.png" alt="CLOSE">
+				</button>
+
+				<div class="row">
+					<div class="col-md-6 col-lg-7 p-b-30">
+						<div class="p-l-25 p-r-30 p-lr-0-lg">
+							<div class="wrap-slick3 flex-sb flex-w">
+								<div class="wrap-slick3-dots"></div>
+
+
+								<div class="slick3 gallery-lb">
+									<div class="item-slick3" data-thumb="images/product-detail-01.jpg">
+										<div class="wrap-pic-w pos-relative">
+											<img src="../images/product-detail-01.jpg" alt="IMG-PRODUCT">
+
+											<a class="flex-c-m size-108 how-pos1 bor0 fs-16 cl10 bg0 hov-btn3 trans-04" href="../images/product-detail-01.jpg">
+												<i class="fa fa-expand"></i>
+											</a>
+										</div>
+									</div>
+
+									<div class="item-slick3" data-thumb="images/product-detail-02.jpg">
+										<div class="wrap-pic-w pos-relative">
+											<img src="../images/product-detail-02.jpg" alt="IMG-PRODUCT">
+
+											<a class="flex-c-m size-108 how-pos1 bor0 fs-16 cl10 bg0 hov-btn3 trans-04" href="../images/product-detail-02.jpg">
+												<i class="fa fa-expand"></i>
+											</a>
+										</div>
+									</div>
+
+									<div class="item-slick3" data-thumb="images/product-detail-03.jpg">
+										<div class="wrap-pic-w pos-relative">
+											<img src="../images/product-detail-03.jpg" alt="IMG-PRODUCT">
+
+											<a class="flex-c-m size-108 how-pos1 bor0 fs-16 cl10 bg0 hov-btn3 trans-04" href="../images/product-detail-03.jpg">
+												<i class="fa fa-expand"></i>
+											</a>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					
+					<div class="col-md-6 col-lg-5 p-b-30">
+						<div class="p-r-50 p-t-5 p-lr-0-lg">
+							<h4 class="mtext-105 cl2 js-name-detail p-b-14">
+								Lightweight Jacket
+							</h4>
+
+							<span class="mtext-106 cl2">
+								$58.79
+							</span>
+
+							<p class="stext-102 cl3 p-t-23">
+								Nulla eget sem vitae eros pharetra viverra. Nam vitae luctus ligula. Mauris consequat ornare feugiat.
+							</p>
+							
+							<!--  -->
+							<div class="p-t-33">
+								<div class="flex-w flex-r-m p-b-10">
+									<div class="size-203 flex-c-m respon6">
+										Size
+									</div>
+
+									<div class="size-204 respon6-next">
+										<div class="rs1-select2 bor8 bg0">
+											<select class="js-select2" name="time">
+												<option>Choose an option</option>
+												<option>Size S</option>
+												<option>Size M</option>
+												<option>Size L</option>
+												<option>Size XL</option>
+											</select>
+											<div class="dropDownSelect2"></div>
+										</div>
+									</div>
+								</div>
+
+								<div class="flex-w flex-r-m p-b-10">
+									<div class="size-203 flex-c-m respon6">
+										Color
+									</div>
+
+									<div class="size-204 respon6-next">
+										<div class="rs1-select2 bor8 bg0">
+											<select class="js-select2" name="time">
+												<option>Choose an option</option>
+												<option>Red</option>
+												<option>Blue</option>
+												<option>White</option>
+												<option>Grey</option>
+											</select>
+											<div class="dropDownSelect2"></div>
+										</div>
+									</div>
+								</div>
+
+								<div class="flex-w flex-r-m p-b-10">
+									<div class="size-204 flex-w flex-m respon6-next">
+										<div class="wrap-num-product flex-w m-r-20 m-tb-10">
+											<div class="btn-num-product-down cl8 hov-btn3 trans-04 flex-c-m">
+												<i class="fs-16 zmdi zmdi-minus"></i>
+											</div>
+
+											<input class="mtext-104 cl3 txt-center num-product" type="number" name="num-product" value="1">
+
+											<div class="btn-num-product-up cl8 hov-btn3 trans-04 flex-c-m">
+												<i class="fs-16 zmdi zmdi-plus"></i>
+											</div>
+										</div>
+
+										<button class="flex-c-m stext-101 cl0 size-101 bg1 bor1 hov-btn1 p-lr-15 trans-04 js-addcart-detail">
+											Add to cart
+										</button>
+									</div>
+								</div>
+							</div>
+
+							<!--  -->
+							<div class="flex-w flex-m p-l-100 p-t-40 respon7">
+								<div class="flex-m bor9 p-r-10 m-r-11">
+									<a href="#" class="fs-14 cl3 hov-cl1 trans-04 lh-10 p-lr-5 p-tb-2 js-addwish-detail tooltip100" data-tooltip="Add to Wishlist">
+										<i class="zmdi zmdi-favorite"></i>
+									</a>
+								</div>
+
+								<a href="#" class="fs-14 cl3 hov-cl1 trans-04 lh-10 p-lr-5 p-tb-2 m-r-8 tooltip100" data-tooltip="Facebook">
+									<i class="fa fa-facebook"></i>
+								</a>
+
+								<a href="#" class="fs-14 cl3 hov-cl1 trans-04 lh-10 p-lr-5 p-tb-2 m-r-8 tooltip100" data-tooltip="Twitter">
+									<i class="fa fa-twitter"></i>
+								</a>
+
+								<a href="#" class="fs-14 cl3 hov-cl1 trans-04 lh-10 p-lr-5 p-tb-2 m-r-8 tooltip100" data-tooltip="Google Plus">
+									<i class="fa fa-google-plus"></i>
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+<!--===============================================================================================-->	
+	<script src="../vendor/jquery/jquery-3.2.1.min.js"></script>
+<!--===============================================================================================-->
+	<script src="../vendor/animsition/js/animsition.min.js"></script>
+<!--===============================================================================================-->
+	<script src="../vendor/bootstrap/js/popper.js"></script>
+	<script src="../vendor/bootstrap/js/bootstrap.min.js"></script>
+<!--===============================================================================================-->
+	<script src="../vendor/select2/select2.min.js"></script>
+	<script>
+		$(".js-select2").each(function(){
+			$(this).select2({
+				minimumResultsForSearch: 20,
+				dropdownParent: $(this).next('.dropDownSelect2')
+			});
+		})
+	</script>
+<!--===============================================================================================-->
+	<script src="../vendor/daterangepicker/moment.min.js"></script>
+	<script src="../vendor/daterangepicker/daterangepicker.js"></script>
+<!--===============================================================================================-->
+	<script src="../vendor/slick/slick.min.js"></script>
+	<script src="../js/slick-custom.js"></script>
+<!--===============================================================================================-->
+	<script src="../vendor/parallax100/parallax100.js"></script>
+	<script>
+        $('.parallax100').parallax100();
+	</script>
+<!--===============================================================================================-->
+	<script src="../vendor/MagnificPopup/jquery.magnific-popup.min.js"></script>
+	<script>
+		$('.gallery-lb').each(function() { // the containers for all your galleries
+			$(this).magnificPopup({
+		        delegate: 'a', // the selector for gallery item
+		        type: 'image',
+		        gallery: {
+		        	enabled:true
+		        },
+		        mainClass: 'mfp-fade'
+		    });
+		});
+	</script>
+<!--===============================================================================================-->
+	<script src="../vendor/isotope/isotope.pkgd.min.js"></script>
+
+<!--===============================================================================================-->
+	<script src="../vendor/perfect-scrollbar/perfect-scrollbar.min.js"></script>
+<script>
+    var row_discount = 0;
+    var row_price = 0;
+    let obj = {};
+
+    $(document).ready(function() {
+        row_price = document.getElementById('price').value;
+        row_discount = document.getElementById('discountedPrice').value;
+        getColor();
+    });
+
+</script>
+<!--===============================================================================================-->
+	<script src="../js/main.js"></script>
+	<script src="../js/cookie.js"></script>
+<style>
+    .quantity-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .btn-qty {
+        width: 24px;
+        height: 24px;
+        font-size: 14px;
+        text-align: center;
+        line-height: 24px;
+        background-color: #f0f0f0;
+        border: 1px solid #ccc;
+        cursor: pointer;
+    }
+
+    .qty-input {
+        width: 40px;
+        height: 24px;
+        text-align: center;
+        font-size: 14px;
+        padding: 2px;
+    }
+
+    td, th {
+        font-size: 11px;
+        padding: 4px 8px;
+    }
+
+    .color-button.selected {
+        border: 2px solid #000 !important;
+        font-weight: bold !important;
+    }
+    
+    .size-button.selected {
+        border: 2px solid #000 !important;
+        font-weight: bold !important;
+    }
+    
+    .color-button {
+        padding: 8px 16px !important;
+        margin: 4px !important;
+        border: 1px solid #ddd !important;
+        background: white !important;
+        cursor: pointer !important;
+    }
+    
+    .size-button {
+        padding: 8px 16px !important;
+        margin: 4px !important;
+        border: 1px solid #ddd !important;
+        background: white !important;
+        cursor: pointer !important;
+    }
+
+    /* SweetAlert2 스타일 */
+    .swal2-popup {
+        background-color: white !important;
+        border-radius: 8px !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+        font-family: inherit !important;
+    }
+
+    .swal2-title {
+        color: #111 !important;
+        font-size: 18px !important;
+        font-weight: 600 !important;
+        padding: 20px 20px 0 !important;
+    }
+
+    .swal2-html-container {
+        color: #666 !important;
+        font-size: 14px !important;
+        text-align: center !important;
+        padding: 16px 20px !important;
+    }
+
+    .swal2-confirm {
+        padding: 8px 20px !important;
+        border-radius: 4px !important;
+        font-weight: 600 !important;
+        font-size: 14px !important;
+        outline: none !important;
+        border: 2px solid #c41e20 !important;
+        cursor: pointer !important;
+        background-color: white !important;
+        color: #c41e20 !important;
+        transition: all 0.3s ease !important;
+    }
+
+    .swal2-confirm:hover {
+        background-color: #c41e20 !important;
+        color: white !important;
+    }
+
+    .swal2-confirm:active {
+        background-color: #c41e20 !important;
+        color: white !important;
+        transform: scale(0.98) !important;
+    }
+</style>
+<script>
+$(document).ready(function() {
+    // 기존 코드 유지
+    getColor();
+    
+    // 좋아요 상태 초기화
+    $(".btn-like").each(function() {
+        var $btn = $(this);
+        if ($btn.data('liked') === true) {
+            $btn.find('.icon-heart1').hide();
+            $btn.find('.icon-heart2').show();
+        } else {
+            $btn.find('.icon-heart1').show();
+            $btn.find('.icon-heart2').hide();
+        }
+    });
+});
+
+function page(page) {
+    var id = $("#itemId").val();
+    location.href = "/item/" + id + "?page=" + page;
+}
+
+
+<!--장바구니-->
+	function getCart() {
+    var paramData = {
+        itemId: $("#itemId").val()
+    };
+    var opt = [];
+    document.querySelectorAll('#atr_index').forEach(i => {
+        var opt_list = {};
+        var id = i.dataset.index;
+        var count = document.getElementById('count' + id).value;
+        opt_list['itemId'] = id;
+        opt_list['count'] = count;
+        opt.push(opt_list);
+    });
+    paramData['opt_list'] = opt;
+    var param = JSON.stringify(paramData);
+    var url = "/user/cart/add";
+
+    $.ajax({
+        url: url,
+        type: "POST",
+        data: param,
+        contentType: "application/json",
+        cache: false,
+        success: function(result, status) {
+            Swal.fire({
+                title: "장바구니 담기",
+                text: "해당 상품을 장바구니에 담았습니다.",				
+                icon: "success",
+                confirmButtonText: "확인"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    location.reload();
+                }
+            });
+        },
+        error: function(jqXHR, status, error) {
+            if (jqXHR.status == '401') {
+                recallCookie(url, "POST", param);
+            } else {
+                Swal.fire({
+                    title: "Error",
+                    text: "오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
+                    icon: "error",
+                    confirmButtonText: "확인"
+                });
+            }
+        }
+    });
+}
+
+
+
+<!--어떤 옵션을 몇 개 -->
+	 function getOrder(){
+
+    var paramData = {
+     itemId : $("#itemId").val()
+     };
+    var opt =[];
+     document.querySelectorAll('#atr_index').forEach(i =>{
+      var opt_list ={};
+     var id = i.dataset.index;
+     var count = document.getElementById('count'+id).value;
+     opt_list['itemId'] = id;
+     opt_list['count'] = count;
+     opt.push(opt_list);
+     });
+     paramData['opt_list'] = opt;
+    var param = JSON.stringify(paramData);
+    var url ="/user/order/item";
+
+    $.ajax({
+        url: url,
+        type: "POST",
+        data: param,
+        contentType: "application/json",
+        success: function(result, status) {
+            Swal.fire({
+                title: "주문 완료",
+                text: result,
+                icon: "success",
+                confirmButtonText: "확인"
+            });
+        },
+        error: function(jqXHR, status, error) {
+            if (jqXHR.status == '401') {
+                recallCookie(url, "POST", param);
+            } else {
+                Swal.fire({
+                    title: "Error",		
+                    text: "오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
+                    icon: "error",
+                    confirmButtonText: "확인"
+                });
+            }
+        }
+    });
+}
+
+function like(obj) {
+    console.log("좋아요 실행");
+    itemId = obj.id.split('_')[1];
+    console.log(itemId);
+    var url = "/user/likes/" + itemId;
+    var data = 0;
+    data = JSON.stringify(data);
+    $.ajax({
+        url: url,
+        type: "POST",
+        cache: false,
+        success: function(result, status) {
+            console.log(result);
+            if (result == "S") {
+                console.log("추가");
+                if ($("#likebtn_" + itemId).length != 0) {
+                    var $btn = $("#likebtn_" + itemId).find('.btn-like');
+                    $btn.data('liked', true);
+                    $btn.find('.icon-heart1').hide();
+                    $btn.find('.icon-heart2').show();
+                }
+            } else {
+                console.log("삭제");
+                if ($("#likebtn_" + itemId).length != 0) {
+                    var $btn = $("#likebtn_" + itemId).find('.btn-like');
+                    $btn.data('liked', false);
+                    $btn.find('.icon-heart1').show();
+                    $btn.find('.icon-heart2').hide();
+                }
+            }
+        },
+        error : function(jqXHR, status, error){
+            if(jqXHR.status == '401'){
+                recallCookie(url,data);
+            } else{
+                Swal.fire({
+                    title:'Error',
+                    text:'오류가 발생했습니다. 잠시 후 다시 시도해주세요.',
+                    icon:'error',
+                    confirmButtonText:'확인'
+                });
+            }
+        }
+    });
+}<!--end좋아요-->
+
+</script>
+<!--가격 전처리-->
+<script>
+	$(document).ready(function(){
+	makePrice();
+	relationPrice();
+	});
+
+	<!--관련상품 가격 전처리-->
+	function relationPrice(){
+		let relate = document.querySelectorAll('#relation');
+		relate.forEach((el)=>{
+
+				let id = el.dataset.id;
+				let discount = document.getElementById('relation_'+id);
+				if(discount){
+					let value = discount.innerText;
+					discount.innerText = priceToString(Math.ceil(value/ 100) * 100);
+				}
+				let rowPrice = el.innerText;
+				console.log(rowPrice);
+				el.innerText = priceToString(rowPrice);
+		});
+
+	}
+
+	<!--현재상품 가격 전처리-->
+	function makePrice(){
+	var item_dis = document.getElementById('discount_yn').value;
+	var item_price_html = document.getElementById('ori');
+	var item_price = item_price_html.innerText;
+	if(item_dis){
+		var d_price = document.getElementById('salep').innerText;
+		row_discount = Math.ceil(d_price/ 100) * 100;
+		document.getElementById('salep').innerText =priceToString(row_discount);
+		}
+		item_price = Math.ceil(item_price/ 100) * 100;
+		item_price_html.innerText = priceToString(item_price);
+	}
+
+	<!--1000단위 함수-->
+	function priceToString(price) {
+	console.log('들어온 수:'+price);
+    return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+	}
+	<!--구매개수를 정할 때-->
+	function getCount(e){ <!--할인하고 있을 때는 할인가격 으로 값 사용-->
+	   var temp =0;<!--수량별 가격 임시 저장-->
+	   var temp_after =0;<!--가격 전처리 저장 변수-->
+	   var target = e.target;
+	   const wrapper = target.closest('.quantity-wrapper'); // 부모 컨테이너 찾기
+	   const input = wrapper.querySelector('.qty-input'); // 자식 input 찾기
+	   var flag = target.innerText;
+	   var current_value = input.value;
+	   current_value =Number(current_value);
+	   var primaryKey = input.dataset.index;<!--위에 사이즈를 구하면 db의 행의 pk를 얻음-->
+	   var opt_price_html = document.getElementById('opt_id'+primaryKey);
+	   if(row_discount){temp = row_discount}else{temp = row_price}
+	   if(flag === '-'){
+	   		if(current_value<=1){
+	   		Swal.fire({
+				title:'Info',
+				text:'최소수량입니다',
+				icon:'warning',
+				confirmButtonText:'확인'
+			});
+	   		return;}
+	  		console.log('감소');
+	   		input.value = current_value -1;
+
+			temp = temp*input.value;
+			setTotalPrice(primaryKey,flag);
+	   }else{
+	   		var stock = document.getElementById('atr_stock_'+primaryKey).value;
+	   		if(current_value>= stock){
+				Swal.fire({
+					title:'Info',
+					text:'수량이 부족합니다.',
+					icon:'warning',
+					confirmButtonText:'확인'
+				});
+				return;}
+	   		console.log('증가');
+	   		input.value = current_value+1;
+
+			temp = temp*input.value;
+			setTotalPrice(primaryKey,flag);
+	   }
+
+	   opt_price_html.innerText = priceToString(temp_after);
+	   }
+
+
+		<!--총가격 함수(인자로 pk값,-+)-->
+	function setTotalPrice(index,check){
+			console.log('토탈');
+			let temp1 =0; //모든값 합
+			var html = document.getElementById('totalPrice');
+			var temp = document.getElementById('count'+index).value; //개수
+			var price = 0;//상품이 할인된 값이면 그 값으로
+			obj[index] = Number(temp);//해당 pk 와 value를 키와 값으로 가진 객체 생성
+
+    Object.entries(obj).map(([key, value]) => {
+        temp1 += value;
+        console.log(temp1);
+    });
+    if (row_discount) {
+        price = row_discount * temp1;
+    } else {
+        price = row_price * temp1;
+    }
+
+    html.innerText = priceToString(price);
+}
+
+
+</script>
+<script>
+	var temp=0;
+	var sum =0;
+	var everage = 0.0;
+
+	$(document).ready(function(){
+	$("input[name=revstar]").each(function(){
+	var star = $(this).val();
+	sum += Number(star);
+	temp++;
+	});
+	console.log('평균'+sum);
+	if(isNaN(temp)){alert();}
+
+    everage = (sum/temp);
+	console.log('평균'+everage);
+
+	});
+
+
+
+
+
+
+	$(".js-new-review-write-button").on('click',function(){
+	console.log("리뷰버튼 클릭");
+	var id = $("#itemId").val();
+	$.ajax({
+	url : "/user/review/check?id="+id,
+	type : "GET",
+	success: function(result,status){
+	console.log("리뷰결과"+result);
+	location.href = "/user/review?id="+id+"&atrId="+result;
+	},
+	error : function(request){
+	Swal.fire({
+		title:'Info',
+		text:'구매자만 작성할 수 있습니다.',
+		icon:'warning',
+		confirmButtonText:'확인'
+	});
+	return;
+		}
+	});
+	});
+
+</script>
+<!--색상 html 동적 추가-->
+<script>
+	var color_value = '';
+	var makeHtml='';<!--수량 선택은 이전 조건들을 계속 쌓아서 추가해야함-->
+	let arrays =[];<!--옵션 중복체크 막음-->
+
+
+	function getColor(){ <!--컬러ui 동적추가-->
+	var elements = document.querySelectorAll('#atr_key');
+	var color_btn =document.getElementById("color_btn");
+	var makeHtml='';
+	var index=0;
+	elements.forEach(function(e) {
+		index = e.dataset.index;
+		var color = e.value;
+		makeHtml += '<button type="button" id="color_' + index + '" class="color-button" onclick="setSize(this)">' + color + '</button>';
+	});
+	color_btn.innerHTML = makeHtml;
+	}
+
+	function setSize(btn) {
+		// Remove selected class from all color buttons
+		document.querySelectorAll('.color-button').forEach(function(button) {
+			button.classList.remove('selected');
+		});
+		
+		// Add selected class to clicked button
+		btn.classList.add('selected');
+		
+		var size_btn = document.getElementById("size_btn");
+		var makeHtml_size = '';
+		var el = 0;
+		var primary_key = 0;
+		var id = btn.id.split('_')[1];
+		color_value = btn.innerText;
+		
+		el = document.querySelectorAll('#atr_size'+id);
+		el.forEach(el=>{
+		console.log('결과'+el.value);
+		console.log('결과인덱스'+el.dataset.id);
+		var size_index = el.dataset.id; <!--반복문을 실행할 때 인덱스-->
+		var key = document.querySelectorAll('#atr_id'+size_index);
+		key.forEach(i =>{ <!--size_index 값으로만은 고유하지 않아서 id값을 한번 더 확인해준다.-->
+			if(i.dataset.id == id){
+				primary_key =i.value;
+			}
+		});
+		makeHtml_size +=`<button type="button" id="size_${size_index}" data-index="${primary_key}" class="size-button" onclick="setCount(this)">	${el.value}</button>`;
+	});
+	size_btn.innerHTML = makeHtml_size;
+
+	};
+
+
+
+	function setCount(btn) {
+    // Remove selected class from all size buttons
+    document.querySelectorAll('.size-button').forEach(function(button) {
+        button.classList.remove('selected');
+    });
+    
+    btn.classList.add('selected');
+    
+    var primaryKey = btn.dataset.index;
+    
+    var existingRows = document.querySelectorAll('#atr_index');
+    for(var i = 0; i < existingRows.length; i++) {
+        if(existingRows[i].dataset.index === primaryKey) {
+            Swal.fire({
+                title: "옵션 중복",
+                text: "이미 선택한 옵션입니다.",
+                icon: "warning",
+                confirmButtonText: "확인"
+            });
+            return;
+        }
+    }
+    
+    var stock = document.getElementById('atr_stock_' + primaryKey).value;	
+    var item_nm = document.getElementById('item_nm').innerText;		
+    var color = document.querySelector('.color-button.selected').innerText;
+    var size = btn.innerText;
+   
+     makeHtml = '';
+    makeHtml += '<tr class="selected-option">';
+    makeHtml += '<td style="width:40%">';
+    makeHtml += '<div class="option-info">' + item_nm + '</div>';
+    makeHtml += '<div class="option-detail">' + color + ' / ' + size + '</div>';
+    makeHtml += '</td>';
+    makeHtml += '<td style="width:35%">';
+    makeHtml += '<div style="display:flex; justify-content:space-between; align-items:center;">';
+    makeHtml += '<div class="quantity-wrapper">';
+    makeHtml += '<button type="button" class="btn-qty" onclick="getCount(event)">-</button>';
+    makeHtml += '<input type="text" id="count' + primaryKey + '" class="qty-input" value="1" readonly data-index="' + primaryKey + '">';
+    makeHtml += '<button type="button" class="btn-qty" onclick="getCount(event)">+</button>';
+    makeHtml += '</div>';
+    makeHtml += '<div class="option-price">';
+    makeHtml += '<span id="opt_id' + primaryKey + '">';
+    if (row_discount) {
+        makeHtml += priceToString(row_discount);
+    } else {
+        makeHtml += priceToString(row_price);
+    }
+    makeHtml += '</span>원</div>';
+    makeHtml += '</div>';
+    makeHtml += '</td>';
+    makeHtml += '</tr>';
+    makeHtml += '<input type="hidden" id="atr_index" data-index="' + primaryKey + '">';
+    
+    document.getElementById('count_table').innerHTML += makeHtml;
+    
+
+    
+    // Initialize total price
+    setTotalPrice(primaryKey, '+');
+}
+</script>
+<style>
+.btn-like {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.btn-like img {
+    width: 24px;
+    height: 24px;
+    transition: all 0.3s ease;
+}
+
+.icon-heart1 {
+    opacity: 1;
+}
+
+.icon-heart2 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+}
+
+.btn-like.active .icon-heart1 {
+    opacity: 0;
+}
+
+.btn-like.active .icon-heart2 {
+    opacity: 1;
+}
+</style>
